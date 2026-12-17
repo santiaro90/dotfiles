@@ -13,13 +13,6 @@ local on_bell = function(window, pane)
   end
 
   module.attention[tab:tab_id()] = true
-
-  local active_tab = window:active_tab()
-  local is_current = window:is_focused() and active_tab and active_tab:tab_id() == tab:tab_id()
-
-  if not is_current then
-    window:toast_notification("WezTerm", pane:get_title(), nil, 5000)
-  end
 end
 
 -- Attention that survives a workspace boundary.
