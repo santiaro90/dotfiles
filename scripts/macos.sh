@@ -1,11 +1,15 @@
 #! /bin/bash
 # macOS settings. Safe to re-run; keyboard and language ones need a restart.
+# With DRY_RUN set, prints each change instead of making it.
 status=0
-write() { defaults write "$@" || status=1; }
-write_host() { defaults -currentHost write "$@" || status=1; }
+run() {
+    if [ -n "$DRY_RUN" ]; then echo "+ $*"; else "$@"; fi
+}
+write() { run defaults write "$@" || status=1; }
+write_host() { run defaults -currentHost write "$@" || status=1; }
 
 # Close System Settings so it can't overwrite these
-osascript -e 'tell application "System Settings" to quit' >/dev/null 2>&1
+[ -n "$DRY_RUN" ] || osascript -e 'tell application "System Settings" to quit' >/dev/null 2>&1
 
 # Appearance and language
 write -g AppleInterfaceStyleSwitchesAutomatically -bool true
@@ -117,7 +121,7 @@ shortcut centerHalf 8 786432 # ctrl-alt-c
 shortcut reflowTodo 45 786432
 shortcut toggleTodo 11 786432
 
-/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
-killall Dock Finder SystemUIServer ControlCenter 2>/dev/null
+run /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+run killall Dock Finder SystemUIServer ControlCenter 2>/dev/null
 
 exit $status

@@ -1,4 +1,5 @@
 #! /usr/bin/env bash
+# With DRY_RUN set, prints each change instead of making it.
 
 bat_dir=$HOME/.config/bat
 dotfiles_dir=$HOME/Projects/dotfiles
@@ -13,11 +14,15 @@ if [ ! -d "$dotfiles_dir" ]; then
     exit 1
 fi
 
+run() {
+    if [ -n "$DRY_RUN" ]; then echo "+ $*"; else "$@"; fi
+}
+
 # Create required directories
-[ -d "$bat_dir" ] || mkdir -p "$bat_dir"
-[ -d "$zim_dir" ] || mkdir -p "$zim_dir"
-[ -d "$zsh_dir" ] || mkdir -p "$zsh_dir"
-[ -d "$tmux_dir" ] || mkdir -p "$tmux_dir"
+[ -d "$bat_dir" ] || run mkdir -p "$bat_dir"
+[ -d "$zim_dir" ] || run mkdir -p "$zim_dir"
+[ -d "$zsh_dir" ] || run mkdir -p "$zsh_dir"
+[ -d "$tmux_dir" ] || run mkdir -p "$tmux_dir"
 
 # Create a mapping of files to link
 declare -A link_map
@@ -47,7 +52,7 @@ link_map["$dotfiles_dir/zsh/zshrc"]="$zsh_dir/.zshrc"
 # moved sources heal instead of leaving a stale link in place.
 for src in "${!link_map[@]}"; do
     dest=${link_map["$src"]}
-    [[ "$(readlink "$dest")" == "$src" ]] || ln -fsn "$src" "$dest"
+    [[ "$(readlink "$dest")" == "$src" ]] || run ln -fsn "$src" "$dest"
 done
 
-bat cache --build >/dev/null 2>&1
+if [ -n "$DRY_RUN" ]; then run bat cache --build; else bat cache --build >/dev/null 2>&1; fi

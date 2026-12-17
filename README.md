@@ -15,6 +15,8 @@ Homebrew, clones this repo, runs `brew bundle`, writes `export ZDOTDIR=$HOME/.zs
 into `~/.zshenv` (zsh needs this before anything else is sourced), and calls
 `link_config.sh` and `macos.sh`. It lists anything that failed at the end.
 
+From a clone, `scripts/install.sh --dry-run` prints every change without making it.
+
 By hand afterwards:
 
 - Restart, then sign in to the apps and `claude`, and run `gh auth login`.
