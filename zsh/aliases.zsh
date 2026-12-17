@@ -44,8 +44,6 @@ alias ts="tmux new -A -s"
 alias tls="tmux ls"
 
 # Misc
-command -v pbcopy >/dev/null 2>&1 || alias pbcopy="xsel -ib"
-command -v pbpaste >/dev/null 2>&1 || alias pbpaste="xsel -ob"
 alias off="sudo shutdown -h now"
 alias reboot="sudo reboot"
 

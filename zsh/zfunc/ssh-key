@@ -39,18 +39,5 @@ if [ ! -f $key ]; then
     ssh-keygen -t $key_type -f ${key:r} || return $?
 fi
 
-if exists pbcopy > /dev/null 2>&1; then
-    cat "$key" | pbcopy
-elif exists xsel; then
-    cat "$key" | xsel -ib
-else
-    echo -n "ssh-key: you don't have any utility which you can access the clipboard from. "
-    echo "Your key will be echoed to stdout..."
-    echo
-
-    cat "$key"
-
-    return 0
-fi
-
+pbcopy <"$key"
 echo "Your $key_type SSH public key's been copied to clipboard!"
