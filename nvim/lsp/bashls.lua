@@ -5,6 +5,7 @@ return {
   settings = {
     bashIde = {
       globPattern = "*@(.sh|.inc|.bash|.command)",
+      shellcheckPath = "", -- nvim-lint runs it
     },
   },
 }
