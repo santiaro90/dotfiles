@@ -7,13 +7,22 @@ macOS config for zsh, WezTerm, tmux, Neovim, git, yazi and Claude Code.
 The repo must live at `~/.dotfiles` — the scripts hardcode that path.
 
 ```sh
-git clone git@github.com:santiaro90/dotfiles.git ~/.dotfiles
-~/.dotfiles/scripts/install.sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/santiaro90/dotfiles/main/scripts/install.sh)"
 ```
 
-`install.sh` installs Homebrew, runs `brew bundle`, writes `export ZDOTDIR=$HOME/.zsh`
-into `~/.zshenv` (zsh needs this before anything else is sourced), then calls
-`link_config.sh`.
+`install.sh` creates an SSH key and waits for you to add it to GitHub, then installs
+Homebrew, clones this repo, runs `brew bundle`, writes `export ZDOTDIR=$HOME/.zsh`
+into `~/.zshenv` (zsh needs this before anything else is sourced), and calls
+`link_config.sh` and `macos.sh`. It lists anything that failed at the end.
+
+By hand afterwards:
+
+- Restart, then sign in to the apps and `claude`, and run `gh auth login`.
+- Open Rectangle once and grant it Accessibility access.
+- Set the text size in System Settings > Accessibility > Display.
+- Install Xcode, Numbers, DaVinci Resolve, AmpliTube and LightCraft.
+
+`macos.sh` holds the system settings and can be re-run on its own.
 
 `link_config.sh` is idempotent and safe to re-run on its own after adding a file to
 the link map.
