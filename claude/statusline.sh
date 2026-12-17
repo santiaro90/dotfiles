@@ -18,6 +18,7 @@ agent_name=$(echo "$input" | jq -r '.agent.name // ""')
 # Subscription usage (Claude.ai Pro/Max/Team) — populated after first API response
 usage_5h=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty' | cut -d. -f1)
 usage_7d=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty' | cut -d. -f1)
+mkdir -p ~/.claude/state && echo "$input" | jq -c '{five_hour: .rate_limits.five_hour.used_percentage, seven_day: .rate_limits.seven_day.used_percentage, at: now}' > ~/.claude/state/rate_limits.json.tmp 2>/dev/null && mv ~/.claude/state/rate_limits.json.tmp ~/.claude/state/rate_limits.json
 
 # Color codes — catppuccin frappe, matching starship.toml's palette
 agent_colour='\033[38;2;153;209;219m'  # sky #99d1db
