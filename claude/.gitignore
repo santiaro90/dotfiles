@@ -1,5 +1,5 @@
-# This directory is the personal CLAUDE_CONFIG_DIR, so Claude Code writes its
-# runtime state here. Track only what is listed.
+# This directory is linked as ~/.claude, so Claude Code writes its runtime
+# state here. Track only what is listed.
 /*
 !/.gitignore
 !/CLAUDE.md

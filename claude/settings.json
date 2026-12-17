@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude-personal/notify.sh"
+            "command": "~/.claude/notify.sh"
           }
         ]
       }
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude-personal/notify.sh"
+            "command": "~/.claude/notify.sh"
           }
         ]
       }
@@ -59,7 +59,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "~/.claude-personal/statusline.sh",
+    "command": "~/.claude/statusline.sh",
     "padding": 2
   },
   "enabledPlugins": {

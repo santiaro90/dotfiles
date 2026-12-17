@@ -32,21 +32,8 @@ outside the repo, and you create them by hand:
 
 ## Claude Code
 
-Two configs, picked with `CLAUDE_CONFIG_DIR`:
-
-| Alias | Config dir | What |
-| --- | --- | --- |
-| `pcl` | `~/.claude-personal` -> `claude/` | Personal: tracked here, caveman + ponytail only |
-| `wcl` | `~/.claude-work` -> `~/.claude` | Work: untracked, all work plugins |
-
-Plain `claude` is work, same login, memories and `~/.claude.json` as `wcl`.
-`claude/.gitignore` whitelists what is tracked: setup only, never memories or
-session data. `pcl` needs one `/login` with the personal account.
-
-Work gets the shared files (`CLAUDE.md`, `RTK.md`, scripts, theme, agent) linked one
-by one. Its `settings.json` is not linked: copy the hooks and `statusLine` from
-`claude/settings.json` by hand on a new machine, with `~/.claude-personal` paths
-changed to `~/.claude`.
+`claude/` is linked as `~/.claude`. `claude/.gitignore` whitelists what is tracked:
+setup only, never memories or session data.
 
 ## Notes
 
