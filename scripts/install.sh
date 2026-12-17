@@ -1,7 +1,7 @@
 #! /bin/bash
 # Run on a new Mac straight from GitHub (see README), so the repo may not exist
 # yet. Safe to re-run.
-dotfiles_dir=$HOME/.dotfiles
+dotfiles_dir=$HOME/Projects/dotfiles
 ssh_key=$HOME/.ssh/id_ed25519
 failed=()
 
@@ -33,6 +33,7 @@ HOMEBREW_PREFIX="/opt/homebrew"
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" || exit 1
 eval "$("$HOMEBREW_PREFIX/bin/brew" shellenv)"
 
+mkdir -p "$HOME/Projects"
 [ -d "$dotfiles_dir" ] || git clone git@github.com:santiaro90/dotfiles.git "$dotfiles_dir" || exit 1
 
 brew bundle install --file="$dotfiles_dir/Brewfile" || failed+=("brew bundle")

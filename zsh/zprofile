@@ -1,5 +1,5 @@
 # vim: set ft=sh ts=4 sw=4 :
-export DOTDIR=~/.dotfiles
+export DOTDIR=~/Projects/dotfiles
 export EDITOR=nvim
 export LANG=en_GB.UTF-8
 export XDG_CONFIG_HOME=~/.config

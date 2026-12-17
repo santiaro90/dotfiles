@@ -4,7 +4,7 @@ macOS config for zsh, WezTerm, tmux, Neovim, git, yazi and Claude Code.
 
 ## Install
 
-The repo must live at `~/.dotfiles` — the scripts hardcode that path.
+The repo must live at `~/Projects/dotfiles` — the scripts hardcode that path.
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/santiaro90/dotfiles/main/scripts/install.sh)"

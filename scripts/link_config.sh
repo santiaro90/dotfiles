@@ -1,12 +1,12 @@
 #! /usr/bin/env bash
 
 bat_dir=$HOME/.config/bat
-dotfiles_dir=$HOME/.dotfiles
+dotfiles_dir=$HOME/Projects/dotfiles
 zsh_dir=${ZDOTDIR:-"$HOME/.zsh"}
 zim_dir=${ZIM_HOME:-"$HOME/.zsh/.zim"}
 tmux_dir=$HOME/.config/tmux
 
-# Exit if $HOME/.dotfiles doesn't exist
+# Exit if the repo doesn't exist
 if [ ! -d "$dotfiles_dir" ]; then
     echo "Error: $dotfiles_dir doesn't exist"
     echo "Please clone the dotfiles repo to $dotfiles_dir"
