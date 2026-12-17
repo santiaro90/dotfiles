@@ -6,11 +6,7 @@ export XDG_CONFIG_HOME=~/.config
 export ZDOTDIR=~/.zsh
 export ZIM_HOME=~/.zsh/.zim
 
-if [ $(/usr/bin/uname -m) = "arm64" ]; then # Apple Silicon macOS
-    export HOMEBREW_PREFIX="/opt/homebrew"
-else # Intel macOS
-    export HOMEBREW_PREFIX="/usr/local"
-fi
+export HOMEBREW_PREFIX="/opt/homebrew"
 
 # Color man pages
 export LESS_TERMCAP_mb=$'\E[01;32m'

@@ -27,11 +27,7 @@ if ! github_auth; then
 fi
 
 # Install Homebrew, which also installs the command line tools git comes from
-if [ "$(/usr/bin/uname -m)" = "arm64" ]; then # Apple Silicon macOS
-    HOMEBREW_PREFIX="/opt/homebrew"
-else # Intel macOS
-    HOMEBREW_PREFIX="/usr/local"
-fi
+HOMEBREW_PREFIX="/opt/homebrew"
 
 [ -x "$HOMEBREW_PREFIX/bin/brew" ] ||
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" || exit 1
