@@ -46,3 +46,11 @@ caveman owns this — leave it on. On top of it:
 
 Skills are tools, not mandates. When a skill's output shape is heavier than the
 task, do the task.
+
+## graphify
+
+When `graphify-out/graph.json` exists in a repo:
+- Run `graphify query "<question>"` before the first grep, search or source read for a codebase question, and put this rule in every subagent prompt that explores code. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for one concept.
+- Use `graphify-out/wiki/index.md` for broad navigation when it exists. Read `graphify-out/GRAPH_REPORT.md` only when query/path/explain fall short.
+- After modifying code, run `graphify update .` (AST-only, no API cost).
+- A large diff to a committed `graphify-out/graph.json` is expected; it is rewritten whole on every build.
