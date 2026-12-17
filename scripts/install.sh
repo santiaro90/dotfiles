@@ -46,6 +46,9 @@ grep -qs 'export ZDOTDIR=$HOME/.zsh' "$HOME/.zshenv" ||
 
 "$HOMEBREW_PREFIX/bin/bash" "$dotfiles_dir/scripts/link_config.sh" || failed+=("link_config.sh")
 
+# Mason needs npm for most language servers
+{ fnm install --lts && fnm default lts-latest; } || failed+=("node")
+
 # The hooks in claude/settings.json call graphify. Its installer also appends to
 # CLAUDE.md, which is tracked here, so run it in a scratch home and keep the skill.
 install_graphify() {
