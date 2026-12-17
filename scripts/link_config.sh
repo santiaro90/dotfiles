@@ -3,7 +3,7 @@
 bat_dir=$HOME/.config/bat
 dotfiles_dir=$HOME/.dotfiles
 zsh_dir=${ZDOTDIR:-"$HOME/.zsh"}
-zim_dir=${ZIMHOME:-"$HOME/.zsh/.zim"}
+zim_dir=${ZIM_HOME:-"$HOME/.zsh/.zim"}
 tmux_dir=$HOME/.config/tmux
 
 # Exit if $HOME/.dotfiles doesn't exist
