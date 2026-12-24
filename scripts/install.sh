@@ -28,6 +28,13 @@ run_script() {
     if [ -f "$2" ]; then "$@"; else run "$@"; fi
 }
 
+# Note a failure and carry on, to list them all at the end
+step() {
+    local name=$1
+    shift
+    "$@" || failed+=("$name")
+}
+
 github_auth() {
     ssh -T -o StrictHostKeyChecking=$host_key_check git@github.com 2>&1 | grep -q 'successfully authenticated'
 }
@@ -80,7 +87,7 @@ fi
 [ -d "$HOME/Projects" ] || run mkdir -p "$HOME/Projects"
 [ -d "$dotfiles_dir" ] || run git clone git@github.com:santiaro90/dotfiles.git "$dotfiles_dir" || exit 1
 
-run brew bundle install --file="$dotfiles_dir/Brewfile" || failed+=("brew bundle")
+step "brew bundle" run brew bundle install --file="$dotfiles_dir/Brewfile"
 run brew cleanup
 
 # ZSH won't load properly if $ZDOTDIR is being set in .zsh/.zprofile.
@@ -88,23 +95,23 @@ run brew cleanup
 # everything else is sourced.
 grep -qs 'export ZDOTDIR=$HOME/.zsh' "$HOME/.zshenv" || run set_zdotdir
 
-run_script "$brew_prefix/bin/bash" "$dotfiles_dir/scripts/link_config.sh" || failed+=("link_config.sh")
+step "link_config.sh" run_script /bin/bash "$dotfiles_dir/scripts/link_config.sh"
 
 # Mason needs npm for most language servers
-run install_node || failed+=("node")
-run install_graphify || failed+=("graphify")
-run ollama pull qwen3.5:9b || failed+=("ollama model")
+step "node" run install_node
+step "graphify" run install_graphify
+step "ollama model" run ollama pull qwen3.5:9b
 
 # Use Homebrew's zsh as the login shell
 brew_zsh=$brew_prefix/bin/zsh
 if [ "$(dscl . -read "/Users/$USER" UserShell | awk '{print $2}')" != "$brew_zsh" ]; then
     grep -qx "$brew_zsh" /etc/shells || run allow_shell "$brew_zsh"
-    run sudo chsh -s "$brew_zsh" "$USER" || failed+=("login shell")
+    step "login shell" run sudo chsh -s "$brew_zsh" "$USER"
 fi
 
-run_script /bin/bash "$dotfiles_dir/scripts/macos.sh" || failed+=("macos.sh")
-run_script /bin/bash "$dotfiles_dir/scripts/keyboard.sh" || failed+=("keyboard.sh")
-[ ! -d /Applications/logioptionsplus.app ] || run "$dotfiles_dir/scripts/mouse.py" load || failed+=("mouse.py")
+step "macos.sh" run_script /bin/bash "$dotfiles_dir/scripts/macos.sh"
+step "keyboard.sh" run_script /bin/bash "$dotfiles_dir/scripts/keyboard.sh"
+[ ! -d /Applications/logioptionsplus.app ] || step "mouse.py" run "$dotfiles_dir/scripts/mouse.py" load
 
 if [ ${#failed[@]} -gt 0 ]; then
     printf 'Failed: %s\n' "${failed[@]}"
