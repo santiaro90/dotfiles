@@ -37,17 +37,11 @@ return {
               symbols = { error = " ", warn = " ", info = " ", hint = "󰌶 " },
             },
           },
-          lualine_x = { "copilot" },
+          lualine_x = {},
           lualine_y = { "filetype" },
           lualine_z = { "location" },
         },
       }
     end,
-  },
-  {
-    "AndreM222/copilot-lualine",
-    dependencies = {
-      { "nvim-lualine/lualine.nvim" },
-    },
   },
 }
