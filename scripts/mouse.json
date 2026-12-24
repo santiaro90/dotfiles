@@ -1,0 +1,3410 @@
+{
+  "applications": [
+    {
+      "applicationId": "32b6bb0f-b4a8-5e96-970d-9f88cbeff048",
+      "applicationPath": "/System/Applications/Music.app",
+      "applicationPathsList": [
+        "/System/Applications/Music.app"
+      ],
+      "bundleId": "com.apple.Music",
+      "databaseId": "32b6bb0f-b4a8-5e96-970d-9f88cbeff048",
+      "isCustom": true,
+      "isInstalled": true,
+      "name": "Music"
+    },
+    {
+      "applicationId": "947af572-c6eb-54d3-abaa-da8115b302c1",
+      "applicationPath": "/Applications/WezTerm.app",
+      "applicationPathsList": [
+        "/Applications/WezTerm.app"
+      ],
+      "bundleId": "com.github.wez.wezterm",
+      "databaseId": "947af572-c6eb-54d3-abaa-da8115b302c1",
+      "isCustom": true,
+      "isInstalled": true,
+      "name": "WezTerm"
+    },
+    {
+      "applicationId": "d1e61d6c-8834-5a4c-8087-a21bc20afabc",
+      "applicationPath": "/Applications/VLC.app",
+      "applicationPathsList": [
+        "/Applications/VLC.app"
+      ],
+      "bundleId": "org.videolan.vlc",
+      "databaseId": "d1e61d6c-8834-5a4c-8087-a21bc20afabc",
+      "isCustom": true,
+      "isInstalled": true,
+      "name": "VLC"
+    }
+  ],
+  "profiles": [
+    {
+      "activeForApplication": true,
+      "applicationId": "32b6bb0f-b4a8-5e96-970d-9f88cbeff048",
+      "assignments": [
+        {
+          "card": {
+            "attribute": "ONE_OF",
+            "continuous": true,
+            "icons": {
+              "icons": [
+                "Gestures.png",
+                "Gestures.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_one_of_gesture_button",
+            "name": "ASSIGNMENT_NAME_GESTURE",
+            "nestedCards": {
+              "application_navigation": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "directionLocked": true,
+                  "implementation": "CUSTOM_APPLICATION_NAVIGATION",
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 100,
+                      "minimumSensitivityActionDurationMs": 100
+                    },
+                    "speedControl": true
+                  },
+                  "y": {
+                    "pauseBetweenActionsMs": 300,
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_application_navigation",
+                "name": "ASSIGNMENT_NAME_APPLICATION_NAVIGATION",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_an_launch_pad",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "LAUNCHPAD"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_LAUNCH_PAD",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 110
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_an_app_expose",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "APP_EXPOSE"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_APP_EXPOSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 158
+                  },
+                  "left": {
+                    "continuous": true,
+                    "id": "inner_card_an_left_application",
+                    "name": "ASSIGNMENT_NAME_SWITCH_APPLICATIONS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "right": {
+                    "continuous": true,
+                    "id": "inner_card_an_right_application",
+                    "name": "ASSIGNMENT_NAME_SWITCH_APPLICATIONS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_an_mission_control",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 403
+              },
+              "custom_gesture": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "speedControl": true
+                  },
+                  "y": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_custom_gesture",
+                "name": "ASSIGNMENT_NAME_CUSTOM_GESTURE",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "card_global_presets_osx_smart_zoom",
+                    "macro": {
+                      "system": {
+                        "action": "SMART_ZOOM"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SMART_ZOOM",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_BUTTON"
+                    ],
+                    "taskId": 159
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_app_expose",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "APP_EXPOSE"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_APP_EXPOSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 158
+                  },
+                  "left": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_right",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_RIGHT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "right": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_left",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_LEFT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_mission_control",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE",
+                  "PRESET_TAG_CUSTOM_GESTURE"
+                ],
+                "taskId": 500
+              },
+              "media_control": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "speedControl": true
+                  },
+                  "y": {
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_media_control",
+                "name": "ASSIGNMENT_NAME_MEDIA_CONTROL",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_play_pause",
+                    "macro": {
+                      "media": {
+                        "usage": "PLAY_PAUSE"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_PLAY_PAUSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 4
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_volume_down",
+                    "macro": {
+                      "media": {
+                        "usage": "VOLUME_DOWN"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_VOLUME_DOWN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 2
+                  },
+                  "left": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_previous_track",
+                    "macro": {
+                      "media": {
+                        "usage": "PREVIOUS_TRACK"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_PREVIOUS_TRACK",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 97
+                  },
+                  "right": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_next_track",
+                    "macro": {
+                      "media": {
+                        "usage": "NEXT_TRACK"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_NEXT_TRACK",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 96
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_volume_up",
+                    "macro": {
+                      "media": {
+                        "usage": "VOLUME_UP"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_VOLUME_UP",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 1
+                  }
+                },
+                "readOnly": true,
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 401
+              },
+              "pan": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "implementation": "CUSTOM_PAN",
+                  "x": {
+                    "invertable": true,
+                    "speedControl": true
+                  },
+                  "y": {
+                    "invertable": true,
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_pan",
+                "name": "ASSIGNMENT_NAME_PAN",
+                "nestedCards": {
+                  "click": {
+                    "continuous": true,
+                    "id": "inner_card_pan_smart_zoom",
+                    "name": "ASSIGNMENT_NAME_SMART_ZOOM",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 159
+                  },
+                  "down": {
+                    "continuous": true,
+                    "id": "inner_card_pan_down",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "left": {
+                    "continuous": true,
+                    "id": "inner_card_pan_left",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "right": {
+                    "continuous": true,
+                    "id": "inner_card_pan_right",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "up": {
+                    "continuous": true,
+                    "id": "inner_card_pan_up",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 623
+              },
+              "window_navigation": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "invertable": true,
+                    "speedControl": true
+                  },
+                  "y": {
+                    "pauseBetweenActionsMs": 300,
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_window_navigation",
+                "name": "ASSIGNMENT_NAME_WINDOW_NAVIGATION",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_mission_control_click",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_app_expose",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "APP_EXPOSE"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_APP_EXPOSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 158
+                  },
+                  "left": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_left",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_LEFT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "right": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_right",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_RIGHT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_mission_control",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  }
+                },
+                "readOnly": true,
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 400
+              },
+              "zoom_rotate": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "implementation": "CUSTOM_ZOOM_ROTATE",
+                  "x": {
+                    "speedControl": true
+                  },
+                  "y": {
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_zoom_rotate",
+                "name": "ASSIGNMENT_NAME_ZOOM_ROTATE",
+                "nestedCards": {
+                  "click": {
+                    "continuous": true,
+                    "id": "inner_card_zr_smart_zoom",
+                    "name": "ASSIGNMENT_NAME_SMART_ZOOM",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 159
+                  },
+                  "down": {
+                    "continuous": true,
+                    "id": "inner_card_zr_zoom_out",
+                    "name": "ASSIGNMENT_NAME_ZOOM_OUT",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 622
+                  },
+                  "left": {
+                    "continuous": true,
+                    "id": "inner_card_zr_rotate_left",
+                    "name": "ASSIGNMENT_NAME_ROTATE_LEFT",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "right": {
+                    "continuous": true,
+                    "id": "inner_card_zr_rotate_right",
+                    "name": "ASSIGNMENT_NAME_ROTATE_RIGHT",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 44
+                  },
+                  "up": {
+                    "continuous": true,
+                    "id": "inner_card_zr_zoom_in",
+                    "name": "ASSIGNMENT_NAME_ZOOM_IN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 621
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 3910195
+              }
+            },
+            "nestedCardsOrder": [
+              "window_navigation",
+              "media_control",
+              "application_navigation",
+              "zoom_rotate",
+              "pan",
+              "custom_gesture"
+            ],
+            "selectedNestedCard": "custom_gesture",
+            "tags": [
+              "PRESET_TAG_GESTURE",
+              "PRESET_MOUSE_FUNCTIONS"
+            ],
+            "taskId": 156
+          },
+          "cardId": "card_global_presets_one_of_gesture_button",
+          "slotId": "mx-master-3s-2b034_c195",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "icons": {
+              "icons": [
+                "ShiftWheelMode.png",
+                "ShiftWheelMode.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_mode_shift",
+            "macro": {},
+            "name": "ASSIGNMENT_NAME_MODE_SHIFT",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_MOUSE_SMARTSHIFT",
+              "PRESET_TAG_NO_GESTURE",
+              "PRESET_MOUSE_FUNCTIONS"
+            ],
+            "taskId": 157
+          },
+          "cardId": "card_global_presets_mode_shift",
+          "slotId": "mx-master-3s-2b034_c196",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "icons": {
+              "icons": [
+                "MiddleClick.png",
+                "MiddleClick.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_middle_button",
+            "macro": {
+              "actionName": "MB3",
+              "mouse": {
+                "action": "BUTTON",
+                "hidUsage": 3
+              },
+              "type": "MOUSE"
+            },
+            "name": "ASSIGNMENT_NAME_MIDDLE_BUTTON",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_MOUSE",
+              "PRESET_MOUSE_FUNCTIONS"
+            ],
+            "taskId": 58
+          },
+          "cardId": "card_global_presets_middle_button",
+          "slotId": "mx-master-3s-2b034_c82",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "category": "ASSIGNMENT_CATEGORY_NAVIGATE_COMPUTER",
+            "continuous": true,
+            "icons": {
+              "icons": [
+                "PreviousTrack.png",
+                "PreviousTrack.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_media_previous_track",
+            "macro": {
+              "media": {
+                "usage": "PREVIOUS_TRACK"
+              },
+              "type": "MEDIA"
+            },
+            "name": "ASSIGNMENT_NAME_PREVIOUS_TRACK",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_KEY_OR_BUTTON"
+            ],
+            "taskId": 6
+          },
+          "cardId": "card_global_presets_media_previous_track",
+          "slotId": "mx-master-3s-2b034_c83",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "category": "ASSIGNMENT_CATEGORY_NAVIGATE_COMPUTER",
+            "continuous": true,
+            "icons": {
+              "icons": [
+                "NextTrack.png",
+                "NextTrack.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_media_next_track",
+            "macro": {
+              "media": {
+                "usage": "NEXT_TRACK"
+              },
+              "type": "MEDIA"
+            },
+            "name": "ASSIGNMENT_NAME_NEXT_TRACK",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_KEY_OR_BUTTON"
+            ],
+            "taskId": 5
+          },
+          "cardId": "card_global_presets_media_next_track",
+          "slotId": "mx-master-3s-2b034_c86",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MOUSE_SCROLL_WHEEL_SETTINGS",
+            "id": "9b85425b-8c71-4b15-808c-121100000000",
+            "mouseScrollWheelSettings": {
+              "dir": "STANDARD",
+              "smartshift": {
+                "isEnabled": true,
+                "mode": "RATCHET",
+                "sensitivity": 83
+              }
+            },
+            "name": "Mouse",
+            "readOnly": true
+          },
+          "cardId": "9b85425b-8c71-4b15-808c-121100000000",
+          "slotId": "mx-master-3s-2b034_mouse_scroll_wheel_settings",
+          "tags": [
+            "UI_PAGE_POINTER"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MOUSE_SETTINGS",
+            "id": "9b85425b-8c71-4b15-808c-120400000000",
+            "mouseSettings": {
+              "pointerSpeed": {
+                "active": {
+                  "dpiLevel": 1
+                }
+              }
+            },
+            "name": "Mouse",
+            "readOnly": true
+          },
+          "cardId": "9b85425b-8c71-4b15-808c-120400000000",
+          "slotId": "mx-master-3s-2b034_mouse_settings",
+          "tags": [
+            "UI_PAGE_POINTER"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MOUSE_THUMB_WHEEL_SETTINGS",
+            "id": "9b85425b-8c71-4b15-808c-121000000000",
+            "mouseThumbWheelSettings": {
+              "dir": "STANDARD",
+              "isSmooth": true
+            },
+            "name": "Mouse",
+            "readOnly": true
+          },
+          "cardId": "9b85425b-8c71-4b15-808c-121000000000",
+          "slotId": "mx-master-3s-2b034_mouse_thumb_wheel_settings",
+          "tags": [
+            "UI_PAGE_POINTER"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "ADAPTER_2WAYS",
+            "continuous": true,
+            "gestureInfo": {
+              "implementation": "CUSTOM_HORIZONTAL_SCROLL",
+              "preventDelayedTermination": true
+            },
+            "icons": {
+              "icons": [
+                "HorizontalScroll.png",
+                "HorizontalScroll.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_osx_horizontal_scroll",
+            "name": "ASSIGNMENT_NAME_HORIZONTAL_SCROLL",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_THUMBWHEEL",
+              "PRESET_TAG_ANALOG_CONTROL"
+            ],
+            "taskId": 405
+          },
+          "cardId": "card_global_presets_osx_horizontal_scroll",
+          "slotId": "mx-master-3s-2b034_thumb_wheel_adapter",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        }
+      ],
+      "id": "32b6bb0f-b4a8-5e96-970d-9f88cbeff048",
+      "name": "Music"
+    },
+    {
+      "activeForApplication": true,
+      "applicationId": "420fd454-0c36-499d-bde4-146823b16147",
+      "assignments": [
+        {
+          "card": {
+            "attribute": "ONE_OF",
+            "continuous": true,
+            "icons": {
+              "icons": [
+                "Gestures.png",
+                "Gestures.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_one_of_gesture_button",
+            "name": "ASSIGNMENT_NAME_GESTURE",
+            "nestedCards": {
+              "application_navigation": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "directionLocked": true,
+                  "implementation": "CUSTOM_APPLICATION_NAVIGATION",
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 100,
+                      "minimumSensitivityActionDurationMs": 100
+                    },
+                    "speedControl": true
+                  },
+                  "y": {
+                    "pauseBetweenActionsMs": 300,
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_application_navigation",
+                "name": "ASSIGNMENT_NAME_APPLICATION_NAVIGATION",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_an_launch_pad",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "LAUNCHPAD"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_LAUNCH_PAD",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 110
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_an_app_expose",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "APP_EXPOSE"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_APP_EXPOSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 158
+                  },
+                  "left": {
+                    "continuous": true,
+                    "id": "inner_card_an_left_application",
+                    "name": "ASSIGNMENT_NAME_SWITCH_APPLICATIONS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "right": {
+                    "continuous": true,
+                    "id": "inner_card_an_right_application",
+                    "name": "ASSIGNMENT_NAME_SWITCH_APPLICATIONS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_an_mission_control",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 403
+              },
+              "custom_gesture": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "speedControl": true
+                  },
+                  "y": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_custom_gesture",
+                "name": "ASSIGNMENT_NAME_CUSTOM_GESTURE",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "card_global_presets_osx_smart_zoom",
+                    "macro": {
+                      "system": {
+                        "action": "SMART_ZOOM"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SMART_ZOOM",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_BUTTON"
+                    ],
+                    "taskId": 159
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_app_expose",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "APP_EXPOSE"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_APP_EXPOSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 158
+                  },
+                  "left": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_right",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_RIGHT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "right": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_left",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_LEFT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_mission_control",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE",
+                  "PRESET_TAG_CUSTOM_GESTURE"
+                ],
+                "taskId": 500
+              },
+              "media_control": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "speedControl": true
+                  },
+                  "y": {
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_media_control",
+                "name": "ASSIGNMENT_NAME_MEDIA_CONTROL",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_play_pause",
+                    "macro": {
+                      "media": {
+                        "usage": "PLAY_PAUSE"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_PLAY_PAUSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 4
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_volume_down",
+                    "macro": {
+                      "media": {
+                        "usage": "VOLUME_DOWN"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_VOLUME_DOWN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 2
+                  },
+                  "left": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_previous_track",
+                    "macro": {
+                      "media": {
+                        "usage": "PREVIOUS_TRACK"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_PREVIOUS_TRACK",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 97
+                  },
+                  "right": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_next_track",
+                    "macro": {
+                      "media": {
+                        "usage": "NEXT_TRACK"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_NEXT_TRACK",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 96
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_volume_up",
+                    "macro": {
+                      "media": {
+                        "usage": "VOLUME_UP"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_VOLUME_UP",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 1
+                  }
+                },
+                "readOnly": true,
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 401
+              },
+              "pan": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "implementation": "CUSTOM_PAN",
+                  "x": {
+                    "invertable": true,
+                    "speedControl": true
+                  },
+                  "y": {
+                    "invertable": true,
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_pan",
+                "name": "ASSIGNMENT_NAME_PAN",
+                "nestedCards": {
+                  "click": {
+                    "continuous": true,
+                    "id": "inner_card_pan_smart_zoom",
+                    "name": "ASSIGNMENT_NAME_SMART_ZOOM",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 159
+                  },
+                  "down": {
+                    "continuous": true,
+                    "id": "inner_card_pan_down",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "left": {
+                    "continuous": true,
+                    "id": "inner_card_pan_left",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "right": {
+                    "continuous": true,
+                    "id": "inner_card_pan_right",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "up": {
+                    "continuous": true,
+                    "id": "inner_card_pan_up",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 623
+              },
+              "window_navigation": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "invertable": true,
+                    "speedControl": true
+                  },
+                  "y": {
+                    "pauseBetweenActionsMs": 300,
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_window_navigation",
+                "name": "ASSIGNMENT_NAME_WINDOW_NAVIGATION",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_mission_control_click",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_app_expose",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "APP_EXPOSE"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_APP_EXPOSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 158
+                  },
+                  "left": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_left",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_LEFT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "right": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_right",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_RIGHT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_mission_control",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  }
+                },
+                "readOnly": true,
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 400
+              },
+              "zoom_rotate": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "implementation": "CUSTOM_ZOOM_ROTATE",
+                  "x": {
+                    "speedControl": true
+                  },
+                  "y": {
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_zoom_rotate",
+                "name": "ASSIGNMENT_NAME_ZOOM_ROTATE",
+                "nestedCards": {
+                  "click": {
+                    "continuous": true,
+                    "id": "inner_card_zr_smart_zoom",
+                    "name": "ASSIGNMENT_NAME_SMART_ZOOM",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 159
+                  },
+                  "down": {
+                    "continuous": true,
+                    "id": "inner_card_zr_zoom_out",
+                    "name": "ASSIGNMENT_NAME_ZOOM_OUT",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 622
+                  },
+                  "left": {
+                    "continuous": true,
+                    "id": "inner_card_zr_rotate_left",
+                    "name": "ASSIGNMENT_NAME_ROTATE_LEFT",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "right": {
+                    "continuous": true,
+                    "id": "inner_card_zr_rotate_right",
+                    "name": "ASSIGNMENT_NAME_ROTATE_RIGHT",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 44
+                  },
+                  "up": {
+                    "continuous": true,
+                    "id": "inner_card_zr_zoom_in",
+                    "name": "ASSIGNMENT_NAME_ZOOM_IN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 621
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 3910195
+              }
+            },
+            "nestedCardsOrder": [
+              "window_navigation",
+              "media_control",
+              "application_navigation",
+              "zoom_rotate",
+              "pan",
+              "custom_gesture"
+            ],
+            "selectedNestedCard": "custom_gesture",
+            "tags": [
+              "PRESET_TAG_GESTURE",
+              "PRESET_MOUSE_FUNCTIONS"
+            ],
+            "taskId": 156
+          },
+          "cardId": "card_global_presets_one_of_gesture_button",
+          "slotId": "mx-master-3s-2b034_c195",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "icons": {
+              "icons": [
+                "ShiftWheelMode.png",
+                "ShiftWheelMode.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_mode_shift",
+            "macro": {},
+            "name": "ASSIGNMENT_NAME_MODE_SHIFT",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_MOUSE_SMARTSHIFT",
+              "PRESET_TAG_NO_GESTURE",
+              "PRESET_MOUSE_FUNCTIONS"
+            ],
+            "taskId": 157
+          },
+          "cardId": "card_global_presets_mode_shift",
+          "slotId": "mx-master-3s-2b034_c196",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "icons": {
+              "icons": [
+                "MiddleClick.png",
+                "MiddleClick.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_middle_button",
+            "macro": {
+              "actionName": "MB3",
+              "mouse": {
+                "action": "BUTTON",
+                "hidUsage": 3
+              },
+              "type": "MOUSE"
+            },
+            "name": "ASSIGNMENT_NAME_MIDDLE_BUTTON",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_MOUSE",
+              "PRESET_MOUSE_FUNCTIONS"
+            ],
+            "taskId": 58
+          },
+          "cardId": "card_global_presets_middle_button",
+          "slotId": "mx-master-3s-2b034_c82",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "category": "ASSIGNMENT_CATEGORY_NAVIGATE_COMPUTER",
+            "icons": {
+              "icons": [
+                "Back.png",
+                "Back.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_osx_back",
+            "macro": {
+              "mouse": {
+                "action": "OSX_GESTURE_BACK"
+              },
+              "type": "MOUSE"
+            },
+            "name": "ASSIGNMENT_NAME_BACK",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_KEY_OR_BUTTON",
+              "PRESET_TAG_LPS_SUPPORTED",
+              "PRESET_COMPUTER_FUNCTIONS"
+            ],
+            "taskId": 59
+          },
+          "cardId": "card_global_presets_osx_back",
+          "slotId": "mx-master-3s-2b034_c83",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "category": "ASSIGNMENT_CATEGORY_NAVIGATE_COMPUTER",
+            "icons": {
+              "icons": [
+                "Forward.png",
+                "Forward.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_osx_forward",
+            "macro": {
+              "mouse": {
+                "action": "OSX_GESTURE_FORWARD"
+              },
+              "type": "MOUSE"
+            },
+            "name": "ASSIGNMENT_NAME_FORWARD",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_KEY_OR_BUTTON",
+              "PRESET_TAG_LPS_SUPPORTED",
+              "PRESET_COMPUTER_FUNCTIONS"
+            ],
+            "taskId": 61
+          },
+          "cardId": "card_global_presets_osx_forward",
+          "slotId": "mx-master-3s-2b034_c86",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MOUSE_SCROLL_WHEEL_SETTINGS",
+            "id": "9b85425b-8c71-4b15-808c-121100000000",
+            "mouseScrollWheelSettings": {
+              "dir": "STANDARD",
+              "smartshift": {
+                "isEnabled": true,
+                "mode": "RATCHET",
+                "sensitivity": 83
+              }
+            },
+            "name": "Mouse",
+            "readOnly": true
+          },
+          "cardId": "9b85425b-8c71-4b15-808c-121100000000",
+          "slotId": "mx-master-3s-2b034_mouse_scroll_wheel_settings",
+          "tags": [
+            "UI_PAGE_POINTER"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MOUSE_SETTINGS",
+            "id": "9b85425b-8c71-4b15-808c-120400000000",
+            "mouseSettings": {
+              "pointerSpeed": {
+                "active": {
+                  "dpiLevel": 1
+                }
+              }
+            },
+            "name": "Mouse",
+            "readOnly": true
+          },
+          "cardId": "9b85425b-8c71-4b15-808c-120400000000",
+          "slotId": "mx-master-3s-2b034_mouse_settings",
+          "tags": [
+            "UI_PAGE_POINTER"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MOUSE_THUMB_WHEEL_SETTINGS",
+            "id": "9b85425b-8c71-4b15-808c-121000000000",
+            "mouseThumbWheelSettings": {
+              "dir": "STANDARD",
+              "isSmooth": true
+            },
+            "name": "Mouse",
+            "readOnly": true
+          },
+          "cardId": "9b85425b-8c71-4b15-808c-121000000000",
+          "slotId": "mx-master-3s-2b034_mouse_thumb_wheel_settings",
+          "tags": [
+            "UI_PAGE_POINTER"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "ADAPTER_2WAYS",
+            "continuous": true,
+            "gestureInfo": {
+              "implementation": "CUSTOM_HORIZONTAL_SCROLL",
+              "preventDelayedTermination": true
+            },
+            "icons": {
+              "icons": [
+                "HorizontalScroll.png",
+                "HorizontalScroll.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_osx_horizontal_scroll",
+            "name": "ASSIGNMENT_NAME_HORIZONTAL_SCROLL",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_THUMBWHEEL",
+              "PRESET_TAG_ANALOG_CONTROL"
+            ],
+            "taskId": 405
+          },
+          "cardId": "card_global_presets_osx_horizontal_scroll",
+          "slotId": "mx-master-3s-2b034_thumb_wheel_adapter",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        }
+      ],
+      "id": "420fd454-0c36-499d-bde4-146823b16147",
+      "name": "PROFILE_NAME_DEFAULT"
+    },
+    {
+      "activeForApplication": true,
+      "applicationId": "947af572-c6eb-54d3-abaa-da8115b302c1",
+      "assignments": [
+        {
+          "card": {
+            "attribute": "ONE_OF",
+            "continuous": true,
+            "icons": {
+              "icons": [
+                "Gestures.png",
+                "Gestures.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_one_of_gesture_button",
+            "name": "ASSIGNMENT_NAME_GESTURE",
+            "nestedCards": {
+              "application_navigation": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "directionLocked": true,
+                  "implementation": "CUSTOM_APPLICATION_NAVIGATION",
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 100,
+                      "minimumSensitivityActionDurationMs": 100
+                    },
+                    "speedControl": true
+                  },
+                  "y": {
+                    "pauseBetweenActionsMs": 300,
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_application_navigation",
+                "name": "ASSIGNMENT_NAME_APPLICATION_NAVIGATION",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_an_launch_pad",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "LAUNCHPAD"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_LAUNCH_PAD",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 110
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_an_app_expose",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "APP_EXPOSE"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_APP_EXPOSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 158
+                  },
+                  "left": {
+                    "continuous": true,
+                    "id": "inner_card_an_left_application",
+                    "name": "ASSIGNMENT_NAME_SWITCH_APPLICATIONS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "right": {
+                    "continuous": true,
+                    "id": "inner_card_an_right_application",
+                    "name": "ASSIGNMENT_NAME_SWITCH_APPLICATIONS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_an_mission_control",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 403
+              },
+              "custom_gesture": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "speedControl": true
+                  },
+                  "y": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_custom_gesture",
+                "name": "ASSIGNMENT_NAME_CUSTOM_GESTURE",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "card_global_presets_osx_smart_zoom",
+                    "macro": {
+                      "system": {
+                        "action": "SMART_ZOOM"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SMART_ZOOM",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_BUTTON"
+                    ],
+                    "taskId": 159
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_app_expose",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "APP_EXPOSE"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_APP_EXPOSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 158
+                  },
+                  "left": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_right",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_RIGHT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "right": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_left",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_LEFT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_mission_control",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE",
+                  "PRESET_TAG_CUSTOM_GESTURE"
+                ],
+                "taskId": 500
+              },
+              "media_control": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "speedControl": true
+                  },
+                  "y": {
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_media_control",
+                "name": "ASSIGNMENT_NAME_MEDIA_CONTROL",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_play_pause",
+                    "macro": {
+                      "media": {
+                        "usage": "PLAY_PAUSE"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_PLAY_PAUSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 4
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_volume_down",
+                    "macro": {
+                      "media": {
+                        "usage": "VOLUME_DOWN"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_VOLUME_DOWN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 2
+                  },
+                  "left": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_previous_track",
+                    "macro": {
+                      "media": {
+                        "usage": "PREVIOUS_TRACK"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_PREVIOUS_TRACK",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 97
+                  },
+                  "right": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_next_track",
+                    "macro": {
+                      "media": {
+                        "usage": "NEXT_TRACK"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_NEXT_TRACK",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 96
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_volume_up",
+                    "macro": {
+                      "media": {
+                        "usage": "VOLUME_UP"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_VOLUME_UP",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 1
+                  }
+                },
+                "readOnly": true,
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 401
+              },
+              "pan": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "implementation": "CUSTOM_PAN",
+                  "x": {
+                    "invertable": true,
+                    "speedControl": true
+                  },
+                  "y": {
+                    "invertable": true,
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_pan",
+                "name": "ASSIGNMENT_NAME_PAN",
+                "nestedCards": {
+                  "click": {
+                    "continuous": true,
+                    "id": "inner_card_pan_smart_zoom",
+                    "name": "ASSIGNMENT_NAME_SMART_ZOOM",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 159
+                  },
+                  "down": {
+                    "continuous": true,
+                    "id": "inner_card_pan_down",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "left": {
+                    "continuous": true,
+                    "id": "inner_card_pan_left",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "right": {
+                    "continuous": true,
+                    "id": "inner_card_pan_right",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "up": {
+                    "continuous": true,
+                    "id": "inner_card_pan_up",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 623
+              },
+              "window_navigation": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "invertable": true,
+                    "speedControl": true
+                  },
+                  "y": {
+                    "pauseBetweenActionsMs": 300,
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_window_navigation",
+                "name": "ASSIGNMENT_NAME_WINDOW_NAVIGATION",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_mission_control_click",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_app_expose",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "APP_EXPOSE"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_APP_EXPOSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 158
+                  },
+                  "left": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_left",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_LEFT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "right": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_right",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_RIGHT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_mission_control",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  }
+                },
+                "readOnly": true,
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 400
+              },
+              "zoom_rotate": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "implementation": "CUSTOM_ZOOM_ROTATE",
+                  "x": {
+                    "speedControl": true
+                  },
+                  "y": {
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_zoom_rotate",
+                "name": "ASSIGNMENT_NAME_ZOOM_ROTATE",
+                "nestedCards": {
+                  "click": {
+                    "continuous": true,
+                    "id": "inner_card_zr_smart_zoom",
+                    "name": "ASSIGNMENT_NAME_SMART_ZOOM",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 159
+                  },
+                  "down": {
+                    "continuous": true,
+                    "id": "inner_card_zr_zoom_out",
+                    "name": "ASSIGNMENT_NAME_ZOOM_OUT",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 622
+                  },
+                  "left": {
+                    "continuous": true,
+                    "id": "inner_card_zr_rotate_left",
+                    "name": "ASSIGNMENT_NAME_ROTATE_LEFT",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "right": {
+                    "continuous": true,
+                    "id": "inner_card_zr_rotate_right",
+                    "name": "ASSIGNMENT_NAME_ROTATE_RIGHT",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 44
+                  },
+                  "up": {
+                    "continuous": true,
+                    "id": "inner_card_zr_zoom_in",
+                    "name": "ASSIGNMENT_NAME_ZOOM_IN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 621
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 3910195
+              }
+            },
+            "nestedCardsOrder": [
+              "window_navigation",
+              "media_control",
+              "application_navigation",
+              "zoom_rotate",
+              "pan",
+              "custom_gesture"
+            ],
+            "selectedNestedCard": "custom_gesture",
+            "tags": [
+              "PRESET_TAG_GESTURE",
+              "PRESET_MOUSE_FUNCTIONS"
+            ],
+            "taskId": 156
+          },
+          "cardId": "card_global_presets_one_of_gesture_button",
+          "slotId": "mx-master-3s-2b034_c195",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "icons": {
+              "icons": [
+                "ShiftWheelMode.png",
+                "ShiftWheelMode.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_mode_shift",
+            "macro": {},
+            "name": "ASSIGNMENT_NAME_MODE_SHIFT",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_MOUSE_SMARTSHIFT",
+              "PRESET_TAG_NO_GESTURE",
+              "PRESET_MOUSE_FUNCTIONS"
+            ],
+            "taskId": 157
+          },
+          "cardId": "card_global_presets_mode_shift",
+          "slotId": "mx-master-3s-2b034_c196",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "icons": {
+              "icons": [
+                "MiddleClick.png",
+                "MiddleClick.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_middle_button",
+            "macro": {
+              "actionName": "MB3",
+              "mouse": {
+                "action": "BUTTON",
+                "hidUsage": 3
+              },
+              "type": "MOUSE"
+            },
+            "name": "ASSIGNMENT_NAME_MIDDLE_BUTTON",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_MOUSE",
+              "PRESET_MOUSE_FUNCTIONS"
+            ],
+            "taskId": 58
+          },
+          "cardId": "card_global_presets_middle_button",
+          "slotId": "mx-master-3s-2b034_c82",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "icons": {
+              "icons": [
+                "Shortcut.png",
+                "Shortcut.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_keyboard_shortcut",
+            "macro": {
+              "actionName": "Shift + Cmd + [",
+              "keystroke": {
+                "code": 47,
+                "modifiers": [
+                  225,
+                  227
+                ]
+              },
+              "type": "KEYSTROKE"
+            },
+            "name": "ASSIGNMENT_NAME_KEYBOARD_SHORTCUT",
+            "tags": [
+              "PRESET_TAG_KEY_OR_BUTTON"
+            ],
+            "taskId": 73
+          },
+          "cardId": "card_global_presets_keyboard_shortcut",
+          "slotId": "mx-master-3s-2b034_c83",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "icons": {
+              "icons": [
+                "Shortcut.png",
+                "Shortcut.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_keyboard_shortcut",
+            "macro": {
+              "actionName": "Shift + Cmd + ]",
+              "keystroke": {
+                "code": 48,
+                "modifiers": [
+                  225,
+                  227
+                ]
+              },
+              "type": "KEYSTROKE"
+            },
+            "name": "ASSIGNMENT_NAME_KEYBOARD_SHORTCUT",
+            "tags": [
+              "PRESET_TAG_KEY_OR_BUTTON"
+            ],
+            "taskId": 73
+          },
+          "cardId": "card_global_presets_keyboard_shortcut",
+          "slotId": "mx-master-3s-2b034_c86",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MOUSE_SCROLL_WHEEL_SETTINGS",
+            "id": "9b85425b-8c71-4b15-808c-121100000000",
+            "mouseScrollWheelSettings": {
+              "dir": "STANDARD",
+              "smartshift": {
+                "isEnabled": true,
+                "mode": "RATCHET",
+                "sensitivity": 83
+              }
+            },
+            "name": "Mouse",
+            "readOnly": true
+          },
+          "cardId": "9b85425b-8c71-4b15-808c-121100000000",
+          "slotId": "mx-master-3s-2b034_mouse_scroll_wheel_settings",
+          "tags": [
+            "UI_PAGE_POINTER"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MOUSE_SETTINGS",
+            "id": "9b85425b-8c71-4b15-808c-120400000000",
+            "mouseSettings": {
+              "pointerSpeed": {
+                "active": {
+                  "dpiLevel": 1
+                }
+              }
+            },
+            "name": "Mouse",
+            "readOnly": true
+          },
+          "cardId": "9b85425b-8c71-4b15-808c-120400000000",
+          "slotId": "mx-master-3s-2b034_mouse_settings",
+          "tags": [
+            "UI_PAGE_POINTER"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MOUSE_THUMB_WHEEL_SETTINGS",
+            "id": "9b85425b-8c71-4b15-808c-121000000000",
+            "mouseThumbWheelSettings": {
+              "dir": "STANDARD",
+              "isSmooth": true
+            },
+            "name": "Mouse",
+            "readOnly": true
+          },
+          "cardId": "9b85425b-8c71-4b15-808c-121000000000",
+          "slotId": "mx-master-3s-2b034_mouse_thumb_wheel_settings",
+          "tags": [
+            "UI_PAGE_POINTER"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "ADAPTER_2WAYS",
+            "continuous": true,
+            "gestureInfo": {
+              "implementation": "CUSTOM_HORIZONTAL_SCROLL",
+              "preventDelayedTermination": true
+            },
+            "icons": {
+              "icons": [
+                "HorizontalScroll.png",
+                "HorizontalScroll.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_osx_horizontal_scroll",
+            "name": "ASSIGNMENT_NAME_HORIZONTAL_SCROLL",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_THUMBWHEEL",
+              "PRESET_TAG_ANALOG_CONTROL"
+            ],
+            "taskId": 405
+          },
+          "cardId": "card_global_presets_osx_horizontal_scroll",
+          "slotId": "mx-master-3s-2b034_thumb_wheel_adapter",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        }
+      ],
+      "id": "947af572-c6eb-54d3-abaa-da8115b302c1",
+      "name": "WezTerm"
+    },
+    {
+      "activeForApplication": true,
+      "applicationId": "d1e61d6c-8834-5a4c-8087-a21bc20afabc",
+      "assignments": [
+        {
+          "card": {
+            "attribute": "ONE_OF",
+            "continuous": true,
+            "icons": {
+              "icons": [
+                "Gestures.png",
+                "Gestures.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_one_of_gesture_button",
+            "name": "ASSIGNMENT_NAME_GESTURE",
+            "nestedCards": {
+              "application_navigation": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "directionLocked": true,
+                  "implementation": "CUSTOM_APPLICATION_NAVIGATION",
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 100,
+                      "minimumSensitivityActionDurationMs": 100
+                    },
+                    "speedControl": true
+                  },
+                  "y": {
+                    "pauseBetweenActionsMs": 300,
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_application_navigation",
+                "name": "ASSIGNMENT_NAME_APPLICATION_NAVIGATION",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_an_launch_pad",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "LAUNCHPAD"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_LAUNCH_PAD",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 110
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_an_app_expose",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "APP_EXPOSE"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_APP_EXPOSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 158
+                  },
+                  "left": {
+                    "continuous": true,
+                    "id": "inner_card_an_left_application",
+                    "name": "ASSIGNMENT_NAME_SWITCH_APPLICATIONS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "right": {
+                    "continuous": true,
+                    "id": "inner_card_an_right_application",
+                    "name": "ASSIGNMENT_NAME_SWITCH_APPLICATIONS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_an_mission_control",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 403
+              },
+              "custom_gesture": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "speedControl": true
+                  },
+                  "y": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_custom_gesture",
+                "name": "ASSIGNMENT_NAME_CUSTOM_GESTURE",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "card_global_presets_osx_smart_zoom",
+                    "macro": {
+                      "system": {
+                        "action": "SMART_ZOOM"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SMART_ZOOM",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_BUTTON"
+                    ],
+                    "taskId": 159
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_app_expose",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "APP_EXPOSE"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_APP_EXPOSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 158
+                  },
+                  "left": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_right",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_RIGHT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "right": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_left",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_LEFT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_mission_control",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE",
+                  "PRESET_TAG_CUSTOM_GESTURE"
+                ],
+                "taskId": 500
+              },
+              "media_control": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "speedControl": true
+                  },
+                  "y": {
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_media_control",
+                "name": "ASSIGNMENT_NAME_MEDIA_CONTROL",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_play_pause",
+                    "macro": {
+                      "media": {
+                        "usage": "PLAY_PAUSE"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_PLAY_PAUSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 4
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_volume_down",
+                    "macro": {
+                      "media": {
+                        "usage": "VOLUME_DOWN"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_VOLUME_DOWN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 2
+                  },
+                  "left": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_previous_track",
+                    "macro": {
+                      "media": {
+                        "usage": "PREVIOUS_TRACK"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_PREVIOUS_TRACK",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 97
+                  },
+                  "right": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_next_track",
+                    "macro": {
+                      "media": {
+                        "usage": "NEXT_TRACK"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_NEXT_TRACK",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 96
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_mc_volume_up",
+                    "macro": {
+                      "media": {
+                        "usage": "VOLUME_UP"
+                      },
+                      "type": "MEDIA"
+                    },
+                    "name": "ASSIGNMENT_NAME_VOLUME_UP",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 1
+                  }
+                },
+                "readOnly": true,
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 401
+              },
+              "pan": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "implementation": "CUSTOM_PAN",
+                  "x": {
+                    "invertable": true,
+                    "speedControl": true
+                  },
+                  "y": {
+                    "invertable": true,
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_pan",
+                "name": "ASSIGNMENT_NAME_PAN",
+                "nestedCards": {
+                  "click": {
+                    "continuous": true,
+                    "id": "inner_card_pan_smart_zoom",
+                    "name": "ASSIGNMENT_NAME_SMART_ZOOM",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 159
+                  },
+                  "down": {
+                    "continuous": true,
+                    "id": "inner_card_pan_down",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "left": {
+                    "continuous": true,
+                    "id": "inner_card_pan_left",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "right": {
+                    "continuous": true,
+                    "id": "inner_card_pan_right",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "up": {
+                    "continuous": true,
+                    "id": "inner_card_pan_up",
+                    "name": "ASSIGNMENT_NAME_PAN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 623
+              },
+              "window_navigation": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "x": {
+                    "actionDuration": {
+                      "maximumSensitivityActionDurationMs": 400,
+                      "minimumSensitivityActionDurationMs": 400
+                    },
+                    "invertable": true,
+                    "speedControl": true
+                  },
+                  "y": {
+                    "pauseBetweenActionsMs": 300,
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_window_navigation",
+                "name": "ASSIGNMENT_NAME_WINDOW_NAVIGATION",
+                "nestedCards": {
+                  "click": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_mission_control_click",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  },
+                  "down": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_app_expose",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "APP_EXPOSE"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_APP_EXPOSE",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 158
+                  },
+                  "left": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_left",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_LEFT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "right": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_desktop_right",
+                    "macro": {
+                      "system": {
+                        "action": "SWITCH_BETWEEN_DESKTOPS_RIGHT"
+                      },
+                      "type": "SYSTEM"
+                    },
+                    "name": "ASSIGNMENT_NAME_SWITCH_BETWEEN_DESKTOPS",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_EMBEDDED"
+                    ],
+                    "taskId": 301
+                  },
+                  "up": {
+                    "attribute": "MACRO_PLAYBACK",
+                    "continuous": true,
+                    "id": "inner_card_wn_mission_control",
+                    "macro": {
+                      "quickLaunch": {
+                        "action": "MISSION_CONTROL"
+                      },
+                      "type": "QUICK_LAUNCH"
+                    },
+                    "name": "ASSIGNMENT_NAME_MISSION_CONTROL",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_KEY_OR_BUTTON"
+                    ],
+                    "taskId": 109
+                  }
+                },
+                "readOnly": true,
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 400
+              },
+              "zoom_rotate": {
+                "attribute": "ADAPTER_4WAYS",
+                "continuous": true,
+                "gestureInfo": {
+                  "implementation": "CUSTOM_ZOOM_ROTATE",
+                  "x": {
+                    "speedControl": true
+                  },
+                  "y": {
+                    "speedControl": true
+                  }
+                },
+                "id": "card_global_presets_one_of_gesture_button_zoom_rotate",
+                "name": "ASSIGNMENT_NAME_ZOOM_ROTATE",
+                "nestedCards": {
+                  "click": {
+                    "continuous": true,
+                    "id": "inner_card_zr_smart_zoom",
+                    "name": "ASSIGNMENT_NAME_SMART_ZOOM",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 159
+                  },
+                  "down": {
+                    "continuous": true,
+                    "id": "inner_card_zr_zoom_out",
+                    "name": "ASSIGNMENT_NAME_ZOOM_OUT",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 622
+                  },
+                  "left": {
+                    "continuous": true,
+                    "id": "inner_card_zr_rotate_left",
+                    "name": "ASSIGNMENT_NAME_ROTATE_LEFT",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 2934711
+                  },
+                  "right": {
+                    "continuous": true,
+                    "id": "inner_card_zr_rotate_right",
+                    "name": "ASSIGNMENT_NAME_ROTATE_RIGHT",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 44
+                  },
+                  "up": {
+                    "continuous": true,
+                    "id": "inner_card_zr_zoom_in",
+                    "name": "ASSIGNMENT_NAME_ZOOM_IN",
+                    "readOnly": true,
+                    "tags": [
+                      "PRESET_TAG_MISC"
+                    ],
+                    "taskId": 621
+                  }
+                },
+                "tags": [
+                  "PRESET_TAG_BUTTON",
+                  "PRESET_TAG_GESTURE"
+                ],
+                "taskId": 3910195
+              }
+            },
+            "nestedCardsOrder": [
+              "window_navigation",
+              "media_control",
+              "application_navigation",
+              "zoom_rotate",
+              "pan",
+              "custom_gesture"
+            ],
+            "selectedNestedCard": "custom_gesture",
+            "tags": [
+              "PRESET_TAG_GESTURE",
+              "PRESET_MOUSE_FUNCTIONS"
+            ],
+            "taskId": 156
+          },
+          "cardId": "card_global_presets_one_of_gesture_button",
+          "slotId": "mx-master-3s-2b034_c195",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "icons": {
+              "icons": [
+                "ShiftWheelMode.png",
+                "ShiftWheelMode.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_mode_shift",
+            "macro": {},
+            "name": "ASSIGNMENT_NAME_MODE_SHIFT",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_MOUSE_SMARTSHIFT",
+              "PRESET_TAG_NO_GESTURE",
+              "PRESET_MOUSE_FUNCTIONS"
+            ],
+            "taskId": 157
+          },
+          "cardId": "card_global_presets_mode_shift",
+          "slotId": "mx-master-3s-2b034_c196",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "icons": {
+              "icons": [
+                "MiddleClick.png",
+                "MiddleClick.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_middle_button",
+            "macro": {
+              "actionName": "MB3",
+              "mouse": {
+                "action": "BUTTON",
+                "hidUsage": 3
+              },
+              "type": "MOUSE"
+            },
+            "name": "ASSIGNMENT_NAME_MIDDLE_BUTTON",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_MOUSE",
+              "PRESET_MOUSE_FUNCTIONS"
+            ],
+            "taskId": 58
+          },
+          "cardId": "card_global_presets_middle_button",
+          "slotId": "mx-master-3s-2b034_c82",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "icons": {
+              "icons": [
+                "Shortcut.png",
+                "Shortcut.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_keyboard_shortcut",
+            "macro": {
+              "actionName": "Cmd + Left Arrow",
+              "keystroke": {
+                "code": 80,
+                "modifiers": [
+                  227
+                ]
+              },
+              "type": "KEYSTROKE"
+            },
+            "name": "ASSIGNMENT_NAME_KEYBOARD_SHORTCUT",
+            "tags": [
+              "PRESET_TAG_KEY_OR_BUTTON"
+            ],
+            "taskId": 73
+          },
+          "cardId": "card_global_presets_keyboard_shortcut",
+          "slotId": "mx-master-3s-2b034_c83",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MACRO_PLAYBACK",
+            "icons": {
+              "icons": [
+                "Shortcut.png",
+                "Shortcut.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_keyboard_shortcut",
+            "macro": {
+              "actionName": "Cmd + Right Arrow",
+              "keystroke": {
+                "code": 79,
+                "modifiers": [
+                  227
+                ]
+              },
+              "type": "KEYSTROKE"
+            },
+            "name": "ASSIGNMENT_NAME_KEYBOARD_SHORTCUT",
+            "tags": [
+              "PRESET_TAG_KEY_OR_BUTTON"
+            ],
+            "taskId": 73
+          },
+          "cardId": "card_global_presets_keyboard_shortcut",
+          "slotId": "mx-master-3s-2b034_c86",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MOUSE_SCROLL_WHEEL_SETTINGS",
+            "id": "9b85425b-8c71-4b15-808c-121100000000",
+            "mouseScrollWheelSettings": {
+              "dir": "STANDARD",
+              "smartshift": {
+                "isEnabled": true,
+                "mode": "RATCHET",
+                "sensitivity": 83
+              }
+            },
+            "name": "Mouse",
+            "readOnly": true
+          },
+          "cardId": "9b85425b-8c71-4b15-808c-121100000000",
+          "slotId": "mx-master-3s-2b034_mouse_scroll_wheel_settings",
+          "tags": [
+            "UI_PAGE_POINTER"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MOUSE_SETTINGS",
+            "id": "9b85425b-8c71-4b15-808c-120400000000",
+            "mouseSettings": {
+              "pointerSpeed": {
+                "active": {
+                  "dpiLevel": 1
+                }
+              }
+            },
+            "name": "Mouse",
+            "readOnly": true
+          },
+          "cardId": "9b85425b-8c71-4b15-808c-120400000000",
+          "slotId": "mx-master-3s-2b034_mouse_settings",
+          "tags": [
+            "UI_PAGE_POINTER"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "MOUSE_THUMB_WHEEL_SETTINGS",
+            "id": "9b85425b-8c71-4b15-808c-121000000000",
+            "mouseThumbWheelSettings": {
+              "dir": "STANDARD",
+              "isSmooth": true
+            },
+            "name": "Mouse",
+            "readOnly": true
+          },
+          "cardId": "9b85425b-8c71-4b15-808c-121000000000",
+          "slotId": "mx-master-3s-2b034_mouse_thumb_wheel_settings",
+          "tags": [
+            "UI_PAGE_POINTER"
+          ]
+        },
+        {
+          "card": {
+            "attribute": "ADAPTER_2WAYS",
+            "continuous": true,
+            "gestureInfo": {
+              "implementation": "CUSTOM_HORIZONTAL_SCROLL",
+              "preventDelayedTermination": true
+            },
+            "icons": {
+              "icons": [
+                "HorizontalScroll.png",
+                "HorizontalScroll.svg"
+              ],
+              "uri": "pipeline://system_actions/"
+            },
+            "id": "card_global_presets_osx_horizontal_scroll",
+            "name": "ASSIGNMENT_NAME_HORIZONTAL_SCROLL",
+            "readOnly": true,
+            "tags": [
+              "PRESET_TAG_THUMBWHEEL",
+              "PRESET_TAG_ANALOG_CONTROL"
+            ],
+            "taskId": 405
+          },
+          "cardId": "card_global_presets_osx_horizontal_scroll",
+          "slotId": "mx-master-3s-2b034_thumb_wheel_adapter",
+          "tags": [
+            "UI_PAGE_BUTTONS"
+          ]
+        }
+      ],
+      "id": "d1e61d6c-8834-5a4c-8087-a21bc20afabc",
+      "name": "VLC"
+    }
+  ]
+}

@@ -104,6 +104,7 @@ fi
 
 run_script /bin/bash "$dotfiles_dir/scripts/macos.sh" || failed+=("macos.sh")
 run_script /bin/bash "$dotfiles_dir/scripts/keyboard.sh" || failed+=("keyboard.sh")
+[ ! -d /Applications/logioptionsplus.app ] || run "$dotfiles_dir/scripts/mouse.py" load || failed+=("mouse.py")
 
 if [ ${#failed[@]} -gt 0 ]; then
     printf 'Failed: %s\n' "${failed[@]}"
