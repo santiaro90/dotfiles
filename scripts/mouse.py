@@ -77,6 +77,12 @@ def load(path):
     with open(path) as f:
         saved = json.load(f)
     wait_for_settings()
+    settings = read()
+    current = extract(settings)
+    merge(settings, saved)
+    if extract(settings) == current:
+        print("Mouse mappings already up to date")
+        return
     with open(AGENT, "rb") as f:
         label = plistlib.load(f)["Label"]
     domain = f"gui/{os.getuid()}"
