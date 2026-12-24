@@ -70,5 +70,8 @@ export STARSHIP_CONFIG=~/.starship.toml
 # Fix Claude Code colours inside tmux
 export CLAUDE_CODE_TMUX_TRUECOLOR=1
 
+# Let Claude Code upgrade its own Homebrew cask
+export CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE=1
+
 # Make sure Homebrew and user-installed binaries are in the path
 export PATH="$HOME/.local/bin:$HOMEBREW_PREFIX/bin:$PATH"
