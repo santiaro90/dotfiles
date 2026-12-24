@@ -25,6 +25,7 @@ write_host -g com.apple.keyboard.modifiermapping.6645-12870-0 -array "${nuphy[@]
 
 # The NuPhy's F1 and F2 send F18 and F19. Unlike brightness keys, MonitorControl
 # can use those without permission to control the whole Mac.
+write app.monitorcontrol.MonitorControl menuIcon -int 2
 write app.monitorcontrol.MonitorControl keyboardBrightness -int 1 # custom shortcuts
 write app.monitorcontrol.MonitorControl keyboardVolume -int 3     # leave to macOS
 write app.monitorcontrol.MonitorControl KeyboardShortcuts_brightnessDown -string '{"carbonKeyCode":79,"carbonModifiers":0}'

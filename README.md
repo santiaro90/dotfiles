@@ -20,9 +20,11 @@ By hand afterwards:
 - Restart, then sign in to the apps and `claude`, and run `gh auth login`.
 - Open Rectangle and Logi Options+ once and allow both in System Settings > Privacy &
   Security > System & App Protection Override (Accessibility before macOS 27.3). Window
-  shortcuts and mouse mappings do nothing without it.
+  shortcuts and mouse mappings do nothing without it. To hide the blue menu bar badge,
+  click the "i" beside each app there and turn off its Live Activity.
 - Open MonitorControl once and turn on Start at Login. It needs no Accessibility access:
   F1/F2 on the NuPhy send F18/F19, which it uses as shortcuts for monitor brightness.
+- Make Helium the default browser.
 - In Helium, install [Page Assist](https://chromewebstore.google.com/detail/page-assist-a-web-ui-for/jfgfiigpkhlkbnfnbobbkinehhfdhndo)
   and pick `qwen3.5:9b`. Its sidebar chats with the current page through Ollama.
 - Set the text size in System Settings > Accessibility > Display.

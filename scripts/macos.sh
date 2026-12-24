@@ -6,10 +6,13 @@
 # Appearance and language
 write -g AppleInterfaceStyleSwitchesAutomatically -bool true
 write -g AppleReduceDesktopTinting -bool true
+write -g NSGlassTintAmount -float 0.308
+write -g SLSMenuBarUseBlurredAppearance -bool true
 write -g AppleMiniaturizeOnDoubleClick -bool false
 write -g NSTableViewDefaultSizeMode -int 3
 write -g AppleLanguages -array en-GB es-CO ja-CO
 write -g AppleLocale -string "en_GB@rg=cozzzz"
+write -g AppleICUForce24HourTime -bool true # Colombia defaults to 12-hour
 write -g AppleFirstWeekday -dict gregorian -int 2
 
 # Pointer
@@ -54,9 +57,13 @@ write com.apple.WindowManager EnableTiledWindowMargins -bool false
 write com.apple.menuextra.clock ShowAMPM -bool false
 write com.apple.menuextra.clock ShowDate -int 0
 write com.apple.menuextra.clock ShowDayOfWeek -bool false
-for item in Display ScreenMirroring Sound; do
+for item in ScreenMirroring Sound; do
     write_host com.apple.controlcenter $item -int 18 # always show
 done
+for item in Display FocusModes Spotlight; do
+    write_host com.apple.controlcenter $item -int 8 # never show
+done
+write_host com.apple.Spotlight MenuItemHidden -bool true
 
 # Screenshots
 write com.apple.screencapture showsClicks -bool true
@@ -69,6 +76,8 @@ write com.knollsoft.Rectangle alternateDefaultShortcuts -bool true
 write com.knollsoft.Rectangle hideMenubarIcon -bool true
 write com.knollsoft.Rectangle launchOnLogin -bool true
 write com.knollsoft.Rectangle windowSnapping -int 2
+write com.knollsoft.Rectangle cycleSizesIsChanged -bool true
+write com.knollsoft.Rectangle selectedCycleSizes -int 17
 shortcut center 8 917504     # ctrl-alt-shift-c
 shortcut centerHalf 8 786432 # ctrl-alt-c
 shortcut reflowTodo 45 786432
