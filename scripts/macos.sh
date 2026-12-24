@@ -32,10 +32,11 @@ remap() { echo "<dict><key>HIDKeyboardModifierMappingSrc</key><integer>$1</integ
 caps_lock=30064771129
 left_control=30064771296
 right_control=30064771300
-write_host -g com.apple.keyboard.modifiermapping.6645-12870-0 -array \
-    "$(remap $left_control $caps_lock)" \
-    "$(remap $right_control $caps_lock)" \
-    "$(remap $caps_lock $right_control)"
+nuphy=("$(remap $left_control $caps_lock)" "$(remap $caps_lock $right_control)")
+# Universal Control sends the laptop keys the desktop has already remapped, so
+# remapping right control there again would turn caps lock back into caps lock
+pmset -g batt | grep -q InternalBattery || nuphy+=("$(remap $right_control $caps_lock)")
+write_host -g com.apple.keyboard.modifiermapping.6645-12870-0 -array "${nuphy[@]}"
 
 # Shortcuts: id, enabled, then character, key code and modifiers
 hotkey() {
