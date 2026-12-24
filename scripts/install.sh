@@ -93,6 +93,7 @@ run_script "$brew_prefix/bin/bash" "$dotfiles_dir/scripts/link_config.sh" || fai
 # Mason needs npm for most language servers
 run install_node || failed+=("node")
 run install_graphify || failed+=("graphify")
+run ollama pull qwen3.5:9b || failed+=("ollama model")
 
 # Use Homebrew's zsh as the login shell
 brew_zsh=$brew_prefix/bin/zsh

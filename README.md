@@ -12,8 +12,8 @@ The repo must live at `~/Projects/dotfiles` — the scripts hardcode that path.
 
 `install.sh` creates an SSH key and waits for you to add it to GitHub, then installs
 Homebrew, clones this repo, runs `brew bundle`, writes `export ZDOTDIR=$HOME/.zsh`
-into `~/.zshenv` (zsh needs this before anything else is sourced), and calls
-`link_config.sh` and `macos.sh`. It lists anything that failed at the end.
+into `~/.zshenv` (zsh needs this before anything else is sourced), pulls the local
+model (6.5 GB), and calls `link_config.sh` and `macos.sh`. It lists anything that failed at the end.
 
 From a clone, `scripts/install.sh --dry-run` prints every change without making it.
 
@@ -21,6 +21,8 @@ By hand afterwards:
 
 - Restart, then sign in to the apps and `claude`, and run `gh auth login`.
 - Open Rectangle once and grant it Accessibility access.
+- In Helium, install [Page Assist](https://chromewebstore.google.com/detail/page-assist-a-web-ui-for/jfgfiigpkhlkbnfnbobbkinehhfdhndo)
+  and pick `qwen3.5:9b`. Its sidebar chats with the current page through Ollama.
 - Set the text size in System Settings > Accessibility > Display.
 - Install Xcode, Numbers, DaVinci Resolve, AmpliTube and LightCraft.
 
