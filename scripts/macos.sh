@@ -1,15 +1,7 @@
 #! /bin/bash
-# macOS settings. Safe to re-run; keyboard and language ones need a restart.
-# With DRY_RUN set, prints each change instead of making it.
-status=0
-run() {
-    if [ -n "$DRY_RUN" ]; then echo "+ $*"; else "$@"; fi
-}
-write() { run defaults write "$@" || status=1; }
-write_host() { run defaults -currentHost write "$@" || status=1; }
-
-# Close System Settings so it can't overwrite these
-[ -n "$DRY_RUN" ] || osascript -e 'tell application "System Settings" to quit' >/dev/null 2>&1
+# macOS settings, except keyboard ones (keyboard.sh). Safe to re-run; language
+# needs a restart. With DRY_RUN set, prints each change instead of making it.
+. "$(dirname "$0")/defaults.sh"
 
 # Appearance and language
 write -g AppleInterfaceStyleSwitchesAutomatically -bool true
@@ -19,46 +11,6 @@ write -g NSTableViewDefaultSizeMode -int 3
 write -g AppleLanguages -array en-GB es-CO ja-CO
 write -g AppleLocale -string "en_GB@rg=cozzzz"
 write -g AppleFirstWeekday -dict gregorian -int 2
-
-# Keyboard
-write -g ApplePressAndHoldEnabled -bool false
-write -g InitialKeyRepeat -float 30
-write -g KeyRepeat -float 2
-write -g NSUserKeyEquivalents -dict-add Sleep $'\xef\x9c\x89' # F6
-
-# Swap caps lock and right control, left control is caps lock too. macOS stores
-# this per keyboard, as <vendor id>-<product id>.
-remap() { echo "<dict><key>HIDKeyboardModifierMappingSrc</key><integer>$1</integer><key>HIDKeyboardModifierMappingDst</key><integer>$2</integer></dict>"; }
-caps_lock=30064771129
-left_control=30064771296
-right_control=30064771300
-nuphy=("$(remap $left_control $caps_lock)" "$(remap $caps_lock $right_control)")
-# Universal Control sends the laptop keys the desktop has already remapped, so
-# remapping right control there again would turn caps lock back into caps lock
-pmset -g batt | grep -q InternalBattery || nuphy+=("$(remap $right_control $caps_lock)")
-write_host -g com.apple.keyboard.modifiermapping.6645-12870-0 -array "${nuphy[@]}"
-
-# Shortcuts: id, enabled, then character, key code and modifiers
-hotkey() {
-    write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add "$1" \
-        "<dict><key>enabled</key><$2/><key>value</key><dict><key>type</key><string>standard</string><key>parameters</key><array><integer>$3</integer><integer>$4</integer><integer>$5</integer></array></dict></dict>"
-}
-hotkey 30 true 52 21 1441792     # ctrl-shift-cmd-4: screenshot area to file
-hotkey 31 true 52 21 1179648     # shift-cmd-4: screenshot area to clipboard
-hotkey 60 false 32 49 262144     # ctrl-space: previous input source
-hotkey 61 true 65535 96 8388608  # F5: next input source
-hotkey 164 false 65535 65535 0   # dictation
-
-# Input sources
-layout() { echo "<dict><key>InputSourceKind</key><string>Keyboard Layout</string><key>KeyboardLayout ID</key><integer>$1</integer><key>KeyboardLayout Name</key><string>$2</string></dict>"; }
-method() { echo "<dict><key>InputSourceKind</key><string>Keyboard Input Method</string><key>Bundle ID</key><string>$1</string></dict>"; }
-mode() { echo "<dict><key>InputSourceKind</key><string>Input Mode</string><key>Bundle ID</key><string>$1</string><key>Input Mode</key><string>$2</string></dict>"; }
-romaji=com.apple.inputmethod.Kotoeri.RomajiTyping
-write com.apple.HIToolbox AppleEnabledInputSources -array \
-    "$(layout -2 'US Extended')" \
-    "$(method $romaji)" \
-    "$(mode $romaji com.apple.inputmethod.Japanese)" \
-    "$(mode $romaji com.apple.inputmethod.Japanese.Katakana)"
 
 # Pointer
 write -g com.apple.mouse.scaling -float 2.5

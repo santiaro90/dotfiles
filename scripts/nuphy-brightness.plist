@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Turns F18 and F19 into brightness down and up. Installed by keyboard.sh. -->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>dotfiles.nuphy-brightness</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/hidutil</string>
+		<string>property</string>
+		<string>--set</string>
+		<string>{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x70000006D,"HIDKeyboardModifierMappingDst":0xC00000070},{"HIDKeyboardModifierMappingSrc":0x70000006E,"HIDKeyboardModifierMappingDst":0xC0000006F}]}</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+</dict>
+</plist>

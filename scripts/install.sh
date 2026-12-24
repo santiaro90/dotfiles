@@ -103,6 +103,7 @@ if [ "$(dscl . -read "/Users/$USER" UserShell | awk '{print $2}')" != "$brew_zsh
 fi
 
 run_script /bin/bash "$dotfiles_dir/scripts/macos.sh" || failed+=("macos.sh")
+run_script /bin/bash "$dotfiles_dir/scripts/keyboard.sh" || failed+=("keyboard.sh")
 
 if [ ${#failed[@]} -gt 0 ]; then
     printf 'Failed: %s\n' "${failed[@]}"
