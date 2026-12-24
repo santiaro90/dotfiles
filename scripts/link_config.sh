@@ -1,11 +1,12 @@
-#! /usr/bin/env bash
-# With DRY_RUN set, prints each change instead of making it.
+#! /bin/bash
+# Link the configs. Safe to re-run. With DRY_RUN set, prints each change instead of making it.
 
 bat_dir=$HOME/.config/bat
 dotfiles_dir=$HOME/Projects/dotfiles
 zsh_dir=${ZDOTDIR:-"$HOME/.zsh"}
 zim_dir=${ZIM_HOME:-"$HOME/.zsh/.zim"}
 tmux_dir=$HOME/.config/tmux
+status=0
 
 # Exit if the repo doesn't exist
 if [ ! -d "$dotfiles_dir" ]; then
@@ -24,35 +25,45 @@ run() {
 [ -d "$zsh_dir" ] || run mkdir -p "$zsh_dir"
 [ -d "$tmux_dir" ] || run mkdir -p "$tmux_dir"
 
-# Create a mapping of files to link
-declare -A link_map
-
-link_map["$dotfiles_dir/bat/config"]="$bat_dir/config"
-link_map["$dotfiles_dir/bat/themes"]="$bat_dir/themes"
-link_map["$dotfiles_dir/claude"]="$HOME/.claude"
-link_map["$dotfiles_dir/editorconfig"]="$HOME/.editorconfig"
-link_map["$dotfiles_dir/git/gitconfig"]="$HOME/.gitconfig"
-link_map["$dotfiles_dir/git/gitignore"]="$HOME/.gitignore"
-link_map["$dotfiles_dir/glow"]="$HOME/.config/glow"
-link_map["$dotfiles_dir/lsd"]=$HOME/.config/lsd
-link_map["$dotfiles_dir/nvim"]="$HOME/.config/nvim"
-link_map["$dotfiles_dir/starship.toml"]="$HOME/.starship.toml"
-link_map["$dotfiles_dir/tmux/tmux.conf"]="$HOME/.config/tmux/tmux.conf"
-link_map["$dotfiles_dir/wezterm"]="$HOME/.config/wezterm"
-link_map["$dotfiles_dir/yazi"]="$HOME/.config/yazi"
-link_map["$dotfiles_dir/zsh/aliases.zsh"]="$zsh_dir/.aliases.zsh"
-link_map["$dotfiles_dir/zsh/keybindings.zsh"]="$zsh_dir/.keybindings.zsh"
-link_map["$dotfiles_dir/zsh/zfunc"]="$zsh_dir/.zfunc"
-link_map["$dotfiles_dir/zsh/zim.zsh"]="$zsh_dir/.zim.zsh"
-link_map["$dotfiles_dir/zsh/zimrc"]="$zsh_dir/.zimrc"
-link_map["$dotfiles_dir/zsh/zprofile"]="$zsh_dir/.zprofile"
-link_map["$dotfiles_dir/zsh/zshrc"]="$zsh_dir/.zshrc"
-
 # Relink unless the symlink already points at this exact source, so renamed or
 # moved sources heal instead of leaving a stale link in place.
-for src in "${!link_map[@]}"; do
-    dest=${link_map["$src"]}
-    [[ "$(readlink "$dest")" == "$src" ]] || run ln -fsn "$src" "$dest"
-done
+link() {
+    local src=$dotfiles_dir/$1 dest=$2
+    [ "$(readlink "$dest")" != "$src" ] || return 0
+    # ln would overwrite a real file, and put the link inside a real directory
+    if [ -e "$dest" ] && [ ! -L "$dest" ]; then
+        if [ -e "$dest.bak" ] || [ -L "$dest.bak" ]; then
+            echo "Error: can't back up $dest, $dest.bak already exists" >&2
+            status=1
+            return
+        fi
+        echo "Moving $dest to $dest.bak"
+        run mv "$dest" "$dest.bak" || { status=1; return; }
+    fi
+    run ln -fsn "$src" "$dest" || status=1
+}
 
-if [ -n "$DRY_RUN" ]; then run bat cache --build; else bat cache --build >/dev/null 2>&1; fi
+link bat/config "$bat_dir/config"
+link bat/themes "$bat_dir/themes"
+link claude "$HOME/.claude"
+link editorconfig "$HOME/.editorconfig"
+link git/gitconfig "$HOME/.gitconfig"
+link git/gitignore "$HOME/.gitignore"
+link glow "$HOME/.config/glow"
+link lsd "$HOME/.config/lsd"
+link nvim "$HOME/.config/nvim"
+link starship.toml "$HOME/.starship.toml"
+link tmux/tmux.conf "$HOME/.config/tmux/tmux.conf"
+link wezterm "$HOME/.config/wezterm"
+link yazi "$HOME/.config/yazi"
+link zsh/aliases.zsh "$zsh_dir/.aliases.zsh"
+link zsh/keybindings.zsh "$zsh_dir/.keybindings.zsh"
+link zsh/zfunc "$zsh_dir/.zfunc"
+link zsh/zim.zsh "$zsh_dir/.zim.zsh"
+link zsh/zimrc "$zsh_dir/.zimrc"
+link zsh/zprofile "$zsh_dir/.zprofile"
+link zsh/zshrc "$zsh_dir/.zshrc"
+
+if [ -n "$DRY_RUN" ]; then run bat cache --build; else bat cache --build >/dev/null 2>&1 || status=1; fi
+
+exit $status

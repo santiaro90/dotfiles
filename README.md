@@ -36,7 +36,7 @@ Each script in `scripts/` also works on its own:
 
 | Script | Purpose |
 | --- | --- |
-| `link_config.sh` | Links the configs. Re-run after adding a file to its link map |
+| `link_config.sh` | Links the configs. Re-run after adding a file to its list |
 | `macos.sh` | System settings |
 | `keyboard.sh` | Keyboard settings |
 | `nuphy.swift load` | Writes `nuphy.keymap` to the NuPhy Air75 V2, over USB only |
