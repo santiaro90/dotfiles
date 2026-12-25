@@ -832,7 +832,7 @@
             "attribute": "MOUSE_THUMB_WHEEL_SETTINGS",
             "id": "9b85425b-8c71-4b15-808c-121000000000",
             "mouseThumbWheelSettings": {
-              "dir": "STANDARD",
+              "dir": "NATURAL",
               "isSmooth": true
             },
             "name": "Mouse",
@@ -1674,7 +1674,7 @@
             "attribute": "MOUSE_THUMB_WHEEL_SETTINGS",
             "id": "9b85425b-8c71-4b15-808c-121000000000",
             "mouseThumbWheelSettings": {
-              "dir": "STANDARD",
+              "dir": "NATURAL",
               "isSmooth": true
             },
             "name": "Mouse",
@@ -2518,7 +2518,7 @@
             "attribute": "MOUSE_THUMB_WHEEL_SETTINGS",
             "id": "9b85425b-8c71-4b15-808c-121000000000",
             "mouseThumbWheelSettings": {
-              "dir": "STANDARD",
+              "dir": "NATURAL",
               "isSmooth": true
             },
             "name": "Mouse",
@@ -3360,7 +3360,7 @@
             "attribute": "MOUSE_THUMB_WHEEL_SETTINGS",
             "id": "9b85425b-8c71-4b15-808c-121000000000",
             "mouseThumbWheelSettings": {
-              "dir": "STANDARD",
+              "dir": "NATURAL",
               "isSmooth": true
             },
             "name": "Mouse",
