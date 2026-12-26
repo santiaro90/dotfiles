@@ -1,0 +1,30 @@
+# vim: set ft=sh :
+
+# Open btop with the process tree collapsed to one row per app, and make esc quit.
+# btop can't rebind keys, so expect sits in between and turns esc into q.
+
+if [[ $# -gt 0 || ! -t 0 || ! -t 1 ]]; then
+    command btop "$@"
+    return
+fi
+
+# shortcut: filter mode is guessed from the keys pressed, so esc types a q after
+# clicking into the filter. Patch btop itself if that gets annoying.
+/usr/bin/expect -c '
+    set filtering 0
+    set stty_init -echo ;# or the E below shows up in the terminal after quitting
+    spawn -noecho btop
+    trap {stty rows [stty rows] columns [stty columns] < $spawn_out(slave,name)} WINCH
+    send "E"
+    interact {
+        -re {^\033$} {
+            if {$filtering} { set filtering 0; send "\033" } else { send "q" }
+        }
+        -re {^[/f]} { set filtering 1; send -- $interact_out(0,string) }
+        -re {^(\r|\033\[B|\033OB)} { set filtering 0; send -- $interact_out(0,string) }
+        -re {^\032} { # ctrl-z would stop btop but not expect, freezing the terminal
+        }
+        eof
+    }
+    exit [lindex [wait] 3]
+'

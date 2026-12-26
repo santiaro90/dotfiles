@@ -45,6 +45,7 @@ link() {
 
 link bat/config "$bat_dir/config"
 link bat/themes "$bat_dir/themes"
+link btop "$HOME/.config/btop"
 link claude "$HOME/.claude"
 link editorconfig "$HOME/.editorconfig"
 link git/gitconfig "$HOME/.gitconfig"
