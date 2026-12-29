@@ -41,6 +41,7 @@ write com.apple.dock showAppExposeGestureEnabled -bool true
 
 # Finder
 write com.apple.finder ShowPathbar -bool true
+write com.apple.finder ShowPreviewPane -bool true
 write com.apple.finder FXPreferredViewStyle -string Nlsv        # list
 write com.apple.finder FXDefaultSearchScope -string SCcf        # current folder
 write com.apple.finder NewWindowTarget -string PfHm             # home
@@ -48,6 +49,7 @@ write com.apple.finder _FXSortFoldersFirst -bool true
 write com.apple.finder ShowHardDrivesOnDesktop -bool true
 write com.apple.finder ShowExternalHardDrivesOnDesktop -bool true
 write com.apple.finder ShowRemovableMediaOnDesktop -bool false
+write com.apple.finder FXRemoveOldTrashItems -bool true         # after 30 days
 
 # Windows
 write com.apple.WindowManager GloballyEnabled -bool false # Stage Manager
