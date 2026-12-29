@@ -24,9 +24,12 @@ By hand afterwards:
   click the "i" beside each app there and turn off its Live Activity.
 - Open MonitorControl once and turn on Start at Login. It needs no Accessibility access:
   F1/F2 on the NuPhy send F18/F19, which it uses as shortcuts for monitor brightness.
-- Make Helium the default browser.
-- In Helium, install [Page Assist](https://chromewebstore.google.com/detail/page-assist-a-web-ui-for/jfgfiigpkhlkbnfnbobbkinehhfdhndo)
-  and pick `qwen3.5:9b`. Its sidebar chats with the current page through Ollama.
+- Make Ardia the default browser. In its Settings > Plugins, install Command Line so Claude
+  Code and Codex can drive it.
+  Its installer rejects a symlinked `~/.claude`, so link the skill for Claude by hand:
+  `ln -s ~/.agents/skills/ardia ~/.claude/skills/ardia`.
+- Run `scripts/ardia.sh` and add the Claude, ChatGPT and Page Assist extensions from the pages
+  it opens. Sign in to the first two, and pick `qwen3.5:9b` in Page Assist.
 - Set the text size in System Settings > Accessibility > Display.
 - Install Xcode, Numbers, DaVinci Resolve, AmpliTube and LightCraft.
 
@@ -40,6 +43,7 @@ Each script in `scripts/` also works on its own:
 | `macos.sh` | System settings |
 | `keyboard.sh` | Keyboard settings |
 | `nuphy.swift load` | Writes `nuphy.keymap` to the NuPhy Air75 V2, over USB only |
+| `ardia.sh` | Opens the store page of each missing Ardia extension |
 | `mouse.py load` | Loads `mouse.json`, the MX Master 3S mappings, into Logi Options+ |
 
 After changing keys in VIA or buttons in Options+, save them to the repo:

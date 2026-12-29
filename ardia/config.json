@@ -1,0 +1,24 @@
+{
+  "$schema": "./config.schema.json",
+  "settings": {
+    "tabLayout": "sidebar",
+    "sidebarSide": "left",
+    "addressBar": "sidebar",
+    "commandBarPlacement": "centred",
+    "newTabOpens": "commandBar",
+    "newTabPosition": "top",
+    "newTabButtonPosition": "top",
+    "balancedTopApps": true,
+    "elementOutlines": false,
+    "selectedTabGlow": "off",
+    "selectedTopApp": "fill",
+    "bookmarksBar": "never",
+    "shareTabsAcrossWindows": true,
+    "undoReopensClosedTab": true,
+    "cleanUpInactiveTabsAfterMinutes": 720,
+    "peekModifier": "shift",
+    "peekLinksToOtherSites": true,
+    "openLinksInLittleArdia": true,
+    "shortcuts": { "togglePin": "cmd+d", "bookmarkPage": "" }
+  }
+}

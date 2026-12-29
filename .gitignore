@@ -3,6 +3,9 @@
 
 nvim/lazy-lock.json
 
+ardia/*.schema.json
+ardia/plugins/cli/
+
 zsh/*.local
 
 Brewfile.lock.json

@@ -43,6 +43,7 @@ link() {
     run ln -fsn "$src" "$dest" || status=1
 }
 
+link ardia "$HOME/.config/ardia"
 link bat/config "$bat_dir/config"
 link bat/themes "$bat_dir/themes"
 link btop "$HOME/.config/btop"
