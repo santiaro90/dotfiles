@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>AI Chat</title>
+<link rel="stylesheet" href="chat.css">
+<!-- Ardia adds this file when it installs the extension -->
+<script src="ardia_bridge/content.js"></script>
+<script type="module" src="chat.js"></script>
+</head>
+<body>
+<main id="log" aria-live="polite">
+  <h1 id="greeting"></h1>
+  <div id="messages" class="col"></div>
+  <div id="dots" class="col" role="img" aria-label="Assistant is writing" hidden><i></i><i></i><i></i></div>
+</main>
+<footer>
+  <form id="box">
+    <div id="chip" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></svg>
+      <span id="chip-name"></span>
+      <button type="button" id="drop" class="ic small" aria-label="Remove attached context"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+    </div>
+    <textarea id="draft" rows="1" autofocus aria-label="Message the assistant"></textarea>
+    <div class="tools">
+      <label class="ic" title="Attach a text file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11l-8.500 8.500a5 5 0 0 1-7-7L13 4a3.300 3.300 0 0 1 4.700 4.700l-8.500 8.500a1.700 1.700 0 0 1-2.400-2.400L14.500 7"/></svg><input id="file" type="file" aria-label="Attach a text file"></label>
+      <button type="button" id="add-page" class="row" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>This page</span></button>
+      <span class="space"></span>
+      <select id="model" aria-label="Model"></select>
+      <button type="button" id="stop" class="send" aria-label="Stop reply" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg></button>
+      <button id="send" class="send" aria-label="Send message" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </div>
+  </form>
+  <p class="note">Replies can be wrong. Check important details.</p>
+</footer>
+<template id="copy">
+  <button type="button" class="ic copy" aria-label="Copy message" title="Copy message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button>
+</template>
+</body>
+</html>

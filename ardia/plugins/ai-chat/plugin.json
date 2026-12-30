@@ -1,0 +1,23 @@
+{
+  "manifest": 3,
+  "id": "ai-chat",
+  "name": "AI Chat",
+  "version": "0.2.0",
+  "description": "Chat with Claude or a local Ollama model, beside the current page or in its own tab.",
+  "main": "src/main.ts",
+  "capabilities": {
+    "process": ["claude"],
+    "net": ["localhost"],
+    "tabs": true,
+    "shortcuts": true,
+    "extensions": true
+  },
+  "contributes": {
+    "commands": [
+      { "id": "ai-chat.open", "title": "AI Chat" },
+      { "id": "ai-chat.open-tab", "title": "AI Chat in a New Tab" }
+    ],
+    "shortcuts": [{ "command": "ai-chat.open-tab", "keys": "cmd-shift-e" }],
+    "extensions": [{ "name": "chat", "path": "ext" }]
+  }
+}

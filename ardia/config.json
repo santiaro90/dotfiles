@@ -19,6 +19,6 @@
     "peekModifier": "shift",
     "peekLinksToOtherSites": true,
     "openLinksInLittleArdia": true,
-    "shortcuts": { "togglePin": "cmd+d", "bookmarkPage": "" }
+    "shortcuts": { "togglePin": "cmd+d", "bookmarkPage": "", "useSelectionForFind": "" }
   }
 }

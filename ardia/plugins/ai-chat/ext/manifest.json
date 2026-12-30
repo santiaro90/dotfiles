@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "AI Chat Panel",
+  "version": "0.2.0",
+  "description": "The chat window of the AI Chat plugin.",
+  "permissions": ["sidePanel", "tabs", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "AI Chat" },
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Ctrl+E", "mac": "Command+E" } }
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src ws://127.0.0.1:*"
+  }
+}
