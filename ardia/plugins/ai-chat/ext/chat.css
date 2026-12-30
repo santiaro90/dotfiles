@@ -121,7 +121,8 @@ input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0 }
 #box { anchor-name: --box }
 #model { min-width: 0; gap: var(--space-1); color: var(--ink-muted) }
 #model span { overflow: hidden; text-overflow: ellipsis }
-#model svg { width: 14px; height: 14px }
+#model svg, .steps svg { width: 14px; height: 14px }
+#debug-on { padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--accent-soft); font: 500 12px/22px var(--font-sans); white-space: nowrap }
 #menu { position: fixed; position-anchor: --box; inset: auto; left: anchor(left); bottom: calc(anchor(top) + 8px); width: min(380px, anchor-size(width)); margin: 0; padding: 6px; background: var(--bg-surface); color: var(--ink); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-raised) }
 #providers { display: flex; gap: 2px; padding: 3px; border-radius: var(--radius-md); background: var(--bg-subtle) }
 #providers button { flex: 1; height: 32px; border-radius: 7px; color: var(--ink-muted); font: 500 14px/20px var(--font-sans) }
@@ -136,6 +137,37 @@ input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0 }
 .option small { margin-left: auto; color: var(--ink-muted); font-size: 12px; white-space: nowrap }
 .again { height: 36px; margin: 0 var(--space-2); padding: 0 var(--space-4); border: 1px solid #8e8e93; border-radius: var(--radius-md); font: 500 14px/20px var(--font-sans) }
 .again:hover { background: var(--bg-hover) }
+#menu label { display: flex; align-items: center; gap: var(--space-3); margin-top: 6px; padding: 10px var(--space-2) 6px; border-top: 1px solid var(--border); font: 500 14px/20px var(--font-sans); cursor: pointer }
+#menu label span { flex: 1 }
+#menu label small { display: block; color: var(--ink-muted); font: 400 13px/18px var(--font-sans) }
+#debug { appearance: none; flex: none; display: flex; width: 38px; height: 22px; margin: 0; padding: 2px; border: 1px solid #8e8e93; border-radius: 999px; background: var(--bg-subtle); cursor: pointer }
+#debug::after { content: ""; width: 16px; height: 16px; border-radius: 50%; background: #8e8e93 }
+#debug:checked { justify-content: flex-end; background: var(--accent); border-color: var(--accent) }
+#debug:checked::after { background: var(--on-accent) }
+
+.steps { position: relative; padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-surface); font-size: 13px; line-height: 20px }
+.steps summary { line-height: 36px; font-weight: 500; cursor: pointer }
+.steps summary span { margin-left: var(--space-2); font-weight: 400; color: var(--ink-muted) }
+.steps > button { position: absolute; top: 6px; right: 4px; font-size: 13px }
+.steps :is(ol, ul) { margin: 0; padding: 0; list-style: none }
+.steps ol { display: flex; flex-direction: column; gap: 10px; padding-bottom: 6px }
+.steps ol > li { display: flex; gap: 10px }
+.steps ol > li > div { flex: 1; min-width: 0 }
+.steps i { flex: none; width: 14px; height: 20px; display: grid; place-items: center; color: light-dark(#1c6b3a, #8fd6a6) }
+.steps .fail i, .steps .fail .time { color: var(--danger) }
+.steps .stop i { color: var(--ink-muted) }
+.steps .spin { height: 14px; margin-top: 3px; border: 2px solid var(--accent); border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) { .steps .spin { animation: none } }
+.steps .line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--space-2) }
+.steps b { font-weight: 500 }
+.steps .time { margin-left: auto; color: var(--ink-muted); font-variant-numeric: tabular-nums }
+.steps p { margin: 0; color: var(--ink-muted); overflow-wrap: anywhere }
+.steps ul { max-height: 160px; overflow-y: auto }
+.steps ul li { display: flex; justify-content: space-between; gap: var(--space-3); color: var(--ink-muted) }
+.steps ul a { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink) }
+.stopped .text { color: var(--ink-muted) }
+
 .send { width: 36px; height: 36px; flex: none; border-radius: var(--radius-md); background: var(--accent); color: var(--on-accent); display: grid; place-items: center }
 .send:hover { background: var(--accent-hover) }
 .send:active { background: var(--accent-pressed) }

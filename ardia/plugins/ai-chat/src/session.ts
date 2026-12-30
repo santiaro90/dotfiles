@@ -2,7 +2,7 @@ import { chunk, close, end, fetch } from "ardia/net";
 import { closeStdin, exit, kill, output, spawn, write } from "ardia/process";
 import { get, set } from "ardia/storage";
 import { Lines, PLAN_FORMAT, SYSTEM, claudePrompt, ollamaMessages, parseGptModels, parseImages, parseLine, parsePlan, parseSearch, planPrompt, typedPlan } from "./protocol.ts";
-import type { Context, Found, Message, Model, Option, Plan, Search } from "./protocol.ts";
+import type { Context, Found, Message, Model, Option, Plan, Search, Step } from "./protocol.ts";
 
 const OLLAMA = "http://localhost:11434/api";
 const CLAUDE: Option[] = ["Fable", "Opus", "Sonnet", "Haiku"].map((name) => ({ provider: "claude", name: name.toLowerCase(), label: `Claude ${name}` }));
@@ -14,7 +14,7 @@ const SEARCH = "You are a search tool. Search the web once for exactly the text 
 
 type Provider = Model["provider"];
 // A reply takes up to three steps in turn: plan, search, answer
-type Run = { status: string; cancel: () => void };
+type Run = { status: string; cancel: () => void; end: () => void };
 type Job = { provider: Provider; id?: number; lines: Lines; stderr: string; error?: string; early: (() => void)[]; hear: (line: string, text: string) => void; settle: (error?: string) => void };
 
 const errorText = (error: unknown): string => (error instanceof Error ? error.message : String(error));
@@ -34,6 +34,7 @@ export class Session {
   key: string;
   messages: Message[] = [];
   model = lastModel;
+  debug = false;
   run: Run | null = null;
 
   constructor(key: string) {
@@ -47,11 +48,11 @@ export class Session {
 
   async ask(text: string, context?: Context): Promise<void> {
     if (!text.trim() || this.run) return;
-    const run: Run = { status: "Writing a reply", cancel: () => {} };
+    const run: Run = { status: "Writing a reply", cancel: () => {}, end: () => {} };
     const question: Message = { role: "user", text: text.trim() };
     // The conversation is resent every time, so don't repeat an unchanged page or file
     if (context && !this.messages.some((message) => message.context?.text === context.text)) question.context = context;
-    this.messages.push(question, { role: "assistant", text: "" });
+    this.messages.push(question, { role: "assistant", text: "", steps: [] });
     this.update({ run });
     try {
       await this.reply(run, question);
@@ -61,16 +62,52 @@ export class Session {
     }
   }
 
+  // Run one step of a reply and record what it did
+  async step<T>(run: Run, [doing, done, tool]: [string, string, string], work: Promise<T>, describe: (result: T) => Partial<Step>): Promise<T> {
+    const step: Step = { title: doing, tool, state: "run", detail: "", sites: [] };
+    const start = Date.now();
+    this.messages[this.messages.length - 1].steps!.push(step);
+    this.update();
+    const end = (change: Partial<Step>) => {
+      if (step.state !== "run") return;
+      Object.assign(step, { ms: Date.now() - start }, change);
+      this.update();
+    };
+    run.end = () => end({ state: "stop", detail: "You stopped it here" });
+    try {
+      const result = await work;
+      end({ title: done, state: "done", ...describe(result) });
+      return result;
+    } catch (error) {
+      end({ state: "fail", detail: errorText(error) });
+      throw error;
+    }
+  }
+
   async reply(run: Run, question: Message): Promise<void> {
     const { model, messages } = this;
     const reply = messages[messages.length - 1];
-    const { tool, query, explain } = typedPlan(question.text) ?? (await plan(run, plannerFor(model), messages));
+    const { context } = question;
+    if (context) {
+      const sites = context.url ? [{ url: context.url, status: "Read" }] : [];
+      reply.steps!.push({ title: context.url ? "Read the current page" : "Read the file", tool: context.url ? "read_page" : "read_file", state: "done", detail: `“${context.title}” · ${context.text.length} characters`, sites });
+    }
+    const planner = plannerFor(model);
+    const { tool, query, explain } =
+      typedPlan(question.text) ??
+      (await this.step(run, ["Choosing a tool", "Chose a tool", planner.name], plan(run, planner, messages), ({ tool, query }) => ({
+        detail: tool === "none" ? "No search needed" : `${tool === "images" ? "Image" : "Web"} search for “${query}”`,
+      })));
     if (this.run !== run) return;
     if (tool !== "none") {
       const images = tool === "images";
       run.status = `Searching the web for ${images ? "images of " : ""}“${query}”`;
-      this.update();
-      const { sources, summary } = await (images ? searchImages(query) : searchWeb(run, query));
+      const { sources, summary } = await this.step(
+        run,
+        images ? ["Searching for images", "Searched for images", "bing_images"] : ["Searching the web", "Searched the web", "claude_web_search"],
+        images ? searchImages(query) : searchWeb(run, query),
+        ({ sources }) => ({ detail: `“${query}” · ${sources.length} results`, sites: sources.map(({ url }) => ({ url, status: "Found" })) }),
+      );
       if (this.run !== run) return;
       question.search = { tool, query, sources, summary };
       if (images && !explain) {
@@ -79,25 +116,31 @@ export class Session {
       }
     }
     run.status = "Writing a reply";
-    this.update();
-    await listen(run, model.provider, start(model, SYSTEM, messages), (_line, text) => {
+    const answer = listen(run, model.provider, start(model, SYSTEM, messages), (_line, text) => {
       if (!text) return;
       reply.text += text;
       this.update();
     });
+    await this.step(run, ["Writing the answer", "Wrote the answer", model.name], answer, () => ({ detail: `${reply.text.length} characters` }));
   }
 
-  finish(error?: string | null): void {
+  finish(error?: string, stopped = false): void {
     const last = this.messages[this.messages.length - 1];
-    if (last?.role === "assistant" && !last.text) this.messages.pop();
-    if (error) this.messages.push({ role: "assistant", text: error, error: true });
+    const notice = error || !last.text
+      ? stopped
+        ? { text: "You stopped this reply.", stopped }
+        : { text: error || "The model sent an empty reply. Ask again.", error: true }
+      : null;
+    if (notice && last.text) this.messages.push({ role: "assistant", ...notice });
+    else if (notice) Object.assign(last, notice);
     this.update({ run: null });
   }
 
   stop(): void {
     const { run } = this;
     if (!run) return;
-    this.finish();
+    run.end();
+    this.finish(undefined, true);
     run.cancel();
   }
 
@@ -267,7 +310,7 @@ async function ollamaModels(): Promise<Option[]> {
 
 async function gptModels(): Promise<Option[]> {
   let text = "";
-  const unused: Run = { status: "", cancel: () => {} };
+  const unused: Run = { status: "", cancel: () => {}, end: () => {} };
   await listen(unused, "gpt", run("codex", ["debug", "models"], ""), (line) => (text += line));
   return parseGptModels(text);
 }

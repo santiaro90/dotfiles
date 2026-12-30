@@ -10,17 +10,18 @@ const BROADCAST_MS = 60;
 const report = (error: unknown) => console.error("AI Chat:", error);
 
 function stateOf(key: string) {
-  const { messages, model, run } = sessionFor(key);
+  const { messages, model, run, debug } = sessionFor(key);
   return {
     key,
     model,
     models,
+    debug,
     busy: run !== null,
     status: run?.status,
     links: knownLinks(messages),
-    messages: messages.map(({ role, text, error, context }, index) => {
+    messages: messages.map(({ role, text, error, stopped, steps, context }, index) => {
       const { tool, query, sources } = (role === "assistant" && messages[index - 1]?.search) || {};
-      return { role, text, error, context: context?.title, search: tool && { tool, query, sources } };
+      return { role, text, error, stopped, steps, context: context?.title, search: tool && { tool, query, sources } };
     }),
   };
 }
@@ -40,12 +41,13 @@ onChange((key) => {
 const ready = loadLastModel().catch(report);
 
 message.on(async ({ client, topic, payload, requestId }) => {
-  const { key, text, context, model } = payload as any;
+  const { key, text, context, model, debug } = payload as any;
   if (topic === "forget") return forget(key);
   await ready;
   const session = sessionFor(key);
   if (topic === "ask") session.ask(text, context);
   if (topic === "stop") session.stop();
+  if (topic === "debug") session.update({ debug });
   if (topic === "clear") session.clear();
   if (topic === "pick") session.pick(model);
   if (topic === "state" && requestId !== null) {

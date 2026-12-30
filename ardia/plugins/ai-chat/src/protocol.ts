@@ -1,4 +1,6 @@
-export type Message = { role: "user" | "assistant"; text: string; context?: Context; search?: Search; error?: boolean; };
+export type Message = { role: "user" | "assistant"; text: string; context?: Context; search?: Search; error?: boolean; stopped?: boolean; steps?: Step[] };
+// What really ran, for debug mode
+export type Step = { title: string; tool: string; state: "run" | "done" | "fail" | "stop"; ms?: number; detail: string; sites: { url: string; status: string }[] };
 // A web page or an attached file; only pages have a url
 export type Context = { title: string; url?: string; text: string };
 export type Tool = "web" | "images";
@@ -32,7 +34,7 @@ function attached({ text, context }: Message): string {
   return `<${tag} title=${JSON.stringify(context.title)}${url}>\n${context.text}\n</${tag}>\n\n${text}`;
 }
 
-const sendable = (messages: Message[]): Message[] => messages.filter((message) => message.text && !message.error);
+const sendable = (messages: Message[]): Message[] => messages.filter((message) => message.text && !message.error && !message.stopped);
 
 export function claudePrompt(messages: Message[]): string {
   const turns = sendable(messages);

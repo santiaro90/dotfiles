@@ -135,6 +135,16 @@ function drawSources({ tool, sources }) {
   return grids.get(id);
 }
 
+const ICONS = { done: DONE, fail: "M7 7l10 10M17 7L7 17", stop: "M8 8h8v8H8z" };
+const STATES = { fail: "Failed", stop: "Stopped" };
+const seconds = (ms) => `${(ms / 1000).toFixed(1)} s`;
+const stepsText = (steps) =>
+  steps
+    .map(({ title, tool, ms, state, detail, sites }, index) =>
+      [`${index + 1}. ${title} [${tool}]${ms === undefined ? "" : ` ${seconds(ms)}`}${STATES[state] ? ` (${STATES[state]})` : ""}`, `   ${detail}`, ...sites.map(({ url, status }) => `   ${url} - ${status}`)].join("\n"),
+    )
+    .join("\n");
+
 function make(tag, className, ...children) {
   const element = document.createElement(tag);
   if (className) element.className = className;
@@ -142,7 +152,34 @@ function make(tag, className, ...children) {
   return element;
 }
 
-function render(message) {
+const folded = new Set();
+function drawSteps(steps, index) {
+  const total = steps.reduce((sum, { ms }) => sum + (ms ?? 0), 0);
+  const running = steps.some(({ state }) => state === "run");
+  const list = make("ol");
+  for (const { title, tool, ms, state, detail, sites } of steps) {
+    const icon = make("i", state === "run" ? "spin" : "");
+    if (state !== "run") icon.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[state]}"/></svg>`;
+    const line = make("div", "line", make("b", "", title), make("code", "", tool), make("span", "time", [STATES[state], ms !== undefined && seconds(ms)].filter(Boolean).join(" · ")));
+    const places = make("ul", "", ...sites.map(({ url, status }) => make("li", "", sourceLink({ url, title: url.replace(/^https?:\/\/(www\.)?/, "") }), make("span", "", status))));
+    list.append(make("li", state, icon, make("div", "", line, make("p", "", detail), places)));
+  }
+  const details = make("details", "", make("summary", "", "Steps", make("span", "", running ? "Working" : `${steps.length} · ${seconds(total)}`)), list);
+  details.open = !folded.has(index);
+  details.ontoggle = () => (details.open ? folded.delete(index) : folded.add(index));
+  const copy = make("button", "row", "Copy steps");
+  copy.type = "button";
+  copy.onclick = async () => {
+    await navigator.clipboard.writeText(stepsText(steps));
+    copy.textContent = "Copied";
+    setTimeout(() => (copy.textContent = "Copy steps"), 1500);
+  };
+  const section = make("section", "steps", details, copy);
+  section.ariaLabel = "Steps";
+  return section;
+}
+
+function render(message, index) {
   const element = document.createElement("div");
   const text = document.createElement("div");
   text.className = "text";
@@ -159,7 +196,12 @@ function render(message) {
     element.append(copyButton(() => message.text));
     return element;
   }
-  element.className = message.error ? "bot error" : "bot";
+  element.className = `bot${message.error ? " error" : ""}${message.stopped ? " stopped" : ""}`;
+  if (state.debug && message.steps?.length) text.before(drawSteps(message.steps, index));
+  if (!message.text) {
+    text.remove();
+    return element;
+  }
   if (message.error) text.textContent = message.text;
   else text.setHTML(marked.parse(message.text), { sanitizer });
   const known = new Set(state.links?.map(comparable));
@@ -168,7 +210,7 @@ function render(message) {
     link.target = "_blank";
     link.rel = "noreferrer";
   }
-  if (message.search && !message.error) {
+  if (message.search && !message.error && !message.stopped) {
     const { query, sources } = message.search;
     const used = document.createElement("div");
     used.className = "context";
@@ -184,11 +226,12 @@ function render(message) {
 const drawn = [];
 function drawMessages(messages) {
   const list = $("messages");
-  const shown = messages.filter(({ text }) => text);
+  const shown = messages.filter(({ text, steps }) => text || (state.debug && steps?.length));
   shown.forEach((message, index) => {
-    const signature = JSON.stringify(message);
+    const { steps, ...rest } = message;
+    const signature = JSON.stringify(state.debug ? message : rest);
     if (drawn[index] === signature) return;
-    const element = render(message);
+    const element = render(message, index);
     if (list.children[index]) list.children[index].replaceWith(element);
     else list.append(element);
     drawn[index] = signature;
@@ -209,10 +252,12 @@ const PROVIDERS = {
 let provider = null;
 let menuDrawn = "";
 function drawMenu() {
-  const { models, model } = state;
+  const { models, model, debug } = state;
   const chosen = model && models.find((option) => modelId(option) === modelId(model));
   $("model-name").textContent = chosen?.label ?? model?.name ?? "";
   $("model").ariaLabel = `Model: ${$("model-name").textContent}`;
+  $("debug").checked = Boolean(debug);
+  $("debug-on").hidden = !debug;
   const shown = provider ?? model?.provider ?? "claude";
   // Streaming redraws often, and new buttons would drop the keyboard focus
   const signature = JSON.stringify([models, model, shown]);
@@ -343,6 +388,7 @@ $("draft").onkeydown = (event) => {
 $("stop").onclick = () => send("stop");
 $("clear").onclick = () => {
   grids.clear();
+  folded.clear();
   send("clear");
   $("draft").focus();
 };
@@ -351,6 +397,7 @@ $("menu").onbeforetoggle = ({ newState }) => {
   provider = null;
   drawMenu();
 };
+$("debug").onchange = ({ target }) => send("debug", { debug: target.checked });
 $("add-page").onclick = () => {
   context = { page: true };
   draw();

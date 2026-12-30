@@ -28,6 +28,7 @@
       <label class="ic" title="Attach a text file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11l-8.500 8.500a5 5 0 0 1-7-7L13 4a3.300 3.300 0 0 1 4.700 4.700l-8.500 8.500a1.700 1.700 0 0 1-2.400-2.400L14.500 7"/></svg><input id="file" type="file" aria-label="Attach a text file"></label>
       <button type="button" id="add-page" class="row" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>This page</span></button>
       <button type="button" id="model" class="row" popovertarget="menu" aria-haspopup="dialog"><span id="model-name"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <span id="debug-on" hidden>Debug on</span>
       <span class="space"></span>
       <button type="button" id="stop" class="send" aria-label="Stop reply" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg></button>
       <button id="send" class="send" aria-label="Send message" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
@@ -35,9 +36,10 @@
   </form>
   <p class="note">Replies can be wrong. Check important details.</p>
 </footer>
-<div id="menu" popover role="dialog" aria-label="Model">
+<div id="menu" popover role="dialog" aria-label="Model and debug mode">
   <div id="providers" role="tablist" aria-label="Provider"></div>
   <div id="models" role="tabpanel"></div>
+  <label><span>Debug mode<small>Show each step, tool and website</small></span><input id="debug" type="checkbox" role="switch"></label>
 </div>
 <dialog id="view" closedby="any" aria-label="Image preview">
   <img alt="" referrerpolicy="no-referrer">
