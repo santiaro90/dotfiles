@@ -97,31 +97,74 @@ function drawMessages(messages) {
 
 const modelId = ({ provider, name }) => `${provider}/${name}`;
 
-function drawModels({ models, model }) {
-  const select = $("model");
-  const signature = JSON.stringify(models);
-  if (select.dataset.models !== signature) {
-    select.dataset.models = signature;
-    select.replaceChildren(
-      ...["ollama", "claude"].map((provider) => {
-        const group = document.createElement("optgroup");
-        group.label = provider === "claude" ? "Claude" : "Ollama";
-        for (const option of models.filter((each) => each.provider === provider)) {
-          const name = provider === "claude" ? `Claude ${option.name[0].toUpperCase()}${option.name.slice(1)}` : option.name;
-          group.append(new Option(name, modelId(option)));
-        }
-        return group;
-      }),
-    );
+function make(tag, className, ...children) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  element.append(...children);
+  return element;
+}
+
+const PROVIDERS = {
+  claude: { name: "Claude", where: "Anthropic · runs in the cloud" },
+  gpt: { name: "GPT", where: "OpenAI · runs in the cloud", off: "Codex isn’t available. Install it and run “codex login”, then check again." },
+  ollama: { name: "Ollama", where: "Runs on this computer · installed models", off: "Ollama isn’t running. Start it on this computer, then check again." },
+};
+
+// Looking at another provider's models changes nothing until one is chosen
+let provider = null;
+let menuDrawn = "";
+function drawMenu() {
+  const { models, model } = state;
+  const chosen = model && models.find((option) => modelId(option) === modelId(model));
+  $("model-name").textContent = chosen?.label ?? model?.name ?? "";
+  $("model").ariaLabel = `Model: ${$("model-name").textContent}`;
+  const shown = provider ?? model?.provider ?? "claude";
+  // Streaming redraws often, and new buttons would drop the keyboard focus
+  const signature = JSON.stringify([models, model, shown]);
+  if (signature === menuDrawn) return;
+  menuDrawn = signature;
+  $("providers").replaceChildren(
+    ...Object.entries(PROVIDERS).map(([id, { name }]) => {
+      const tab = make("button", "", name);
+      tab.type = "button";
+      tab.role = "tab";
+      tab.ariaSelected = String(id === shown);
+      tab.onclick = () => {
+        provider = id;
+        drawMenu();
+        $("providers").querySelector('[aria-selected="true"]').focus();
+      };
+      return tab;
+    }),
+  );
+  const { name, where, off } = PROVIDERS[shown];
+  const options = models.filter((option) => option.provider === shown);
+  $("models").ariaLabel = `${name} models`;
+  $("models").replaceChildren(make("p", "", options.length || !off ? where : off));
+  if (!options.length && off) {
+    const again = make("button", "again", "Check again");
+    again.type = "button";
+    again.onclick = load;
+    $("models").append(again);
   }
-  if (model) select.value = modelId(model);
+  for (const option of options) {
+    const pick = make("button", "option", make("span", "", option.label), make("small", "", option.note ?? ""));
+    pick.type = "button";
+    pick.ariaPressed = String(option === chosen);
+    pick.onclick = () => {
+      send("pick", { model: { provider: option.provider, name: option.name } });
+      $("menu").hidePopover();
+      $("draft").focus();
+    };
+    $("models").append(pick);
+  }
 }
 
 function draw() {
   const log = $("log");
   const following = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
   drawMessages(state.messages);
-  drawModels(state);
+  drawMenu();
   const onPage = context?.page;
   $("greeting").hidden = state.messages.length > 0;
   $("greeting").textContent = page ? "Ask about this page" : "What can I help you with?";
@@ -206,7 +249,11 @@ $("clear").onclick = () => {
   send("clear");
   $("draft").focus();
 };
-$("model").onchange = ({ target }) => send("pick", { model: state.models.find((model) => modelId(model) === target.value) });
+$("menu").onbeforetoggle = ({ newState }) => {
+  if (newState !== "open") return;
+  provider = null;
+  drawMenu();
+};
 $("add-page").onclick = () => {
   context = { page: true };
   draw();

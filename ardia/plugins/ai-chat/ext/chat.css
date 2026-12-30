@@ -51,8 +51,8 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .ic.small { width: 28px; height: 28px }
 .ic:has(:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px }
 .row { display: flex; align-items: center; gap: var(--space-2); height: 36px; padding: 0 var(--space-3); border-radius: var(--radius-md); font: 500 14px/20px var(--font-sans); white-space: nowrap }
-:is(.ic, .row, select):hover { background: var(--bg-hover); color: var(--ink) }
-:is(.ic, .row, select):active { background: var(--bg-pressed) }
+:is(.ic, .row):hover { background: var(--bg-hover); color: var(--ink) }
+:is(.ic, .row):active { background: var(--bg-pressed) }
 
 header { display: flex; justify-content: flex-end; min-height: 44px; padding: var(--space-2) var(--space-2) 0 }
 header .row { color: var(--ink-muted) }
@@ -101,16 +101,24 @@ textarea::placeholder { color: var(--ink-muted) }
 .space { flex: 1 }
 input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0 }
 
-select, ::picker(select) { appearance: base-select }
-select { min-width: 0; height: 36px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-md); background: transparent; color: var(--ink-muted); font: 500 14px/20px var(--font-sans); align-items: center; white-space: nowrap; cursor: pointer }
-::picker(select) { margin: var(--space-2) 0; padding: 6px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-raised) }
-optgroup { font: 400 12px/16px var(--font-sans); color: var(--ink-muted); padding: var(--space-1) var(--space-2) }
-option { padding: var(--space-2) 10px; border-radius: var(--radius-md); color: var(--ink); font: 400 14px/20px var(--font-sans) }
-option:hover { background: var(--bg-hover) }
-option:active { background: var(--bg-pressed) }
-option:checked { background: var(--accent-soft) }
-option::checkmark { display: none }
-
+#box { anchor-name: --box }
+#model { min-width: 0; gap: var(--space-1); color: var(--ink-muted) }
+#model span { overflow: hidden; text-overflow: ellipsis }
+#model svg { width: 14px; height: 14px }
+#menu { position: fixed; position-anchor: --box; inset: auto; left: anchor(left); bottom: calc(anchor(top) + 8px); width: min(380px, anchor-size(width)); margin: 0; padding: 6px; background: var(--bg-surface); color: var(--ink); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-raised) }
+#providers { display: flex; gap: 2px; padding: 3px; border-radius: var(--radius-md); background: var(--bg-subtle) }
+#providers button { flex: 1; height: 32px; border-radius: 7px; color: var(--ink-muted); font: 500 14px/20px var(--font-sans) }
+#providers button:hover { color: var(--ink) }
+#providers [aria-selected=true] { background: var(--bg-surface); color: var(--ink); box-shadow: 0 0 0 1px var(--border) }
+#models { min-height: 176px; max-height: 252px; overflow-y: auto; padding-top: 6px }
+#models p { margin: 0; padding: 2px var(--space-2) 6px; font-size: 12px; line-height: 18px; color: var(--ink-muted) }
+.option { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 7px var(--space-2); border-radius: var(--radius-md); text-align: left; font: 400 14px/20px var(--font-sans); overflow-wrap: anywhere }
+.option:hover { background: var(--bg-hover) }
+.option:active { background: var(--bg-pressed) }
+.option[aria-pressed=true] { background: var(--accent-soft) }
+.option small { margin-left: auto; color: var(--ink-muted); font-size: 12px; white-space: nowrap }
+.again { height: 36px; margin: 0 var(--space-2); padding: 0 var(--space-4); border: 1px solid #8e8e93; border-radius: var(--radius-md); font: 500 14px/20px var(--font-sans) }
+.again:hover { background: var(--bg-hover) }
 .send { width: 36px; height: 36px; flex: none; border-radius: var(--radius-md); background: var(--accent); color: var(--on-accent); display: grid; place-items: center }
 .send:hover { background: var(--accent-hover) }
 .send:active { background: var(--accent-pressed) }
