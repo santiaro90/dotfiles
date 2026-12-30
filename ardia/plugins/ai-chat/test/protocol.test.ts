@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Lines, claudePrompt, knownLinks, ollamaMessages, parseGptModels, parseImages, parseLine, parsePlan, parseSearch, parseVideos, planPrompt, typedPlan } from "../src/protocol.ts";
-import type { Message } from "../src/protocol.ts";
+import type { Message, Search } from "../src/protocol.ts";
 
 const page = { title: 'A "b"', url: "https://a.test", text: "body" };
 const history: Message[] = [
@@ -96,4 +96,14 @@ test("GPT replies, failures and models parse", () => {
   assert.equal(parseLine("gpt", '{"type":"turn.failed","error":{"message":"limit"}}').error, "limit");
   const models = [{ slug: "gpt-6.1-sol", display_name: "GPT-6.1-Sol", visibility: "list" }, { slug: "x", display_name: "X", visibility: "hide" }];
   assert.deepEqual(parseGptModels(JSON.stringify({ models })), [{ provider: "gpt", name: "gpt-6.1-sol", label: "GPT-6.1 Sol" }]);
+});
+
+test("a follow-up sees the videos that were shown, but their own reply doesn't", () => {
+  const search: Search = { tool: "videos", query: "q", summary: "", sources: [{ title: "Easy arms", url: "https://y.test/1", note: "8:59" }] };
+  const asked: Message[] = [{ role: "user", text: "find videos", search }];
+  assert.doesNotMatch(claudePrompt(asked), /Easy arms/);
+  const later: Message[] = [...asked, { role: "assistant", text: "Here" }, { role: "user", text: "which is easier?" }];
+  assert.match(claudePrompt(later), /1\. \[Easy arms\]\(https:\/\/y\.test\/1\) \(8:59\)/);
+  assert.match(ollamaMessages("", later)[1].content, /Easy arms/);
+  assert.match(planPrompt("ollama", later, "today").prompt, /Easy arms/);
 });

@@ -111,7 +111,7 @@ export class Session {
         ({ sources }) => ({ detail: `“${query}” · ${sources.length} results`, sites: sources.map(({ url }) => ({ url, status: "Found" })) }),
       );
       if (this.run !== run) return;
-      const sources = tool === "web" ? found : pickShown(found, tool === "videos" && messages.some(({ role, text }) => role === "user" && /youtube/i.test(text)));
+      const sources = tool === "web" ? found : pickShown(found, messages, tool === "videos" && messages.some(({ role, text }) => role === "user" && /youtube/i.test(text)));
       question.search = { tool, query, sources, summary };
       if (tool !== "web" && !explain) {
         reply.text = sources.length ? "Here’s what I found:" : `Bing found no ${tool} for this. Try other words.`;
@@ -273,10 +273,12 @@ async function searchBing(tool: "images" | "videos", query: string): Promise<Fou
   return { sources: sources.slice(0, 24), summary: "" };
 }
 
-// Prefer YouTube when asked for, as Bing mixes in other sites
-function pickShown(found: Source[], youtube: boolean): Source[] {
+// Prefer YouTube when asked for, as Bing mixes in other sites, and skip what this chat already showed
+function pickShown(found: Source[], messages: Message[], youtube: boolean): Source[] {
+  const seen = new Set(messages.flatMap(({ search }) => search?.sources ?? []).map(({ url }) => url));
   const fitting = found.filter(({ url }) => !youtube || /^https?:\/\/(www\.)?youtu/.test(url));
-  return (fitting.length ? fitting : found).slice(0, SHOWN);
+  const fresh = (fitting.length ? fitting : found).filter(({ url }) => !seen.has(url));
+  return (fresh.length ? fresh : found).slice(0, SHOWN);
 }
 
 const start = ({ provider, name }: Model, system: string, messages: Message[], format?: object): Promise<number> =>
