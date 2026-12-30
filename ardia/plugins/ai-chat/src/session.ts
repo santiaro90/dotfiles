@@ -1,8 +1,8 @@
 import { chunk, close, end, fetch } from "ardia/net";
 import { closeStdin, exit, kill, output, spawn, write } from "ardia/process";
 import { get, set } from "ardia/storage";
-import { Lines, PLAN_FORMAT, SYSTEM, claudePrompt, ollamaMessages, parseGptModels, parseImages, parseLine, parsePlan, parseSearch, planPrompt, typedPlan } from "./protocol.ts";
-import type { Context, Found, Message, Model, Option, Plan, Search, Step } from "./protocol.ts";
+import { Lines, PLAN_FORMAT, SYSTEM, claudePrompt, ollamaMessages, parseGptModels, parseImages, parseLine, parsePlan, parseSearch, parseVideos, planPrompt, typedPlan } from "./protocol.ts";
+import type { Context, Found, Message, Model, Option, Plan, Search, Source, Step } from "./protocol.ts";
 
 const OLLAMA = "http://localhost:11434/api";
 const CLAUDE: Option[] = ["Fable", "Opus", "Sonnet", "Haiku"].map((name) => ({ provider: "claude", name: name.toLowerCase(), label: `Claude ${name}` }));
@@ -10,6 +10,9 @@ const CLAUDE: Option[] = ["Fable", "Opus", "Sonnet", "Haiku"].map((name) => ({ p
 const CONTEXT_TOKENS = 16_384;
 
 const BROWSER = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36";
+// Images or videos under a reply
+const SHOWN = 8;
+const NAMES = { web: "Web", images: "Image", videos: "Video" };
 const SEARCH = "You are a search tool. Search the web once for exactly the text you are given.";
 
 type Provider = Model["provider"];
@@ -96,22 +99,22 @@ export class Session {
     const { tool, query, explain } =
       typedPlan(question.text) ??
       (await this.step(run, ["Choosing a tool", "Chose a tool", planner.name], plan(run, planner, messages), ({ tool, query }) => ({
-        detail: tool === "none" ? "No search needed" : `${tool === "images" ? "Image" : "Web"} search for “${query}”`,
+        detail: tool === "none" ? "No search needed" : `${NAMES[tool]} search for “${query}”`,
       })));
     if (this.run !== run) return;
     if (tool !== "none") {
-      const images = tool === "images";
-      run.status = `Searching the web for ${images ? "images of " : ""}“${query}”`;
-      const { sources, summary } = await this.step(
+      run.status = `Searching the web for ${tool === "web" ? "" : `${tool} of `}“${query}”`;
+      const { sources: found, summary } = await this.step(
         run,
-        images ? ["Searching for images", "Searched for images", "bing_images"] : ["Searching the web", "Searched the web", "claude_web_search"],
-        images ? searchImages(query) : searchWeb(run, query),
+        tool === "web" ? ["Searching the web", "Searched the web", "claude_web_search"] : [`Searching for ${tool}`, `Searched for ${tool}`, `bing_${tool}`],
+        tool === "web" ? searchWeb(run, query) : searchBing(tool, query),
         ({ sources }) => ({ detail: `“${query}” · ${sources.length} results`, sites: sources.map(({ url }) => ({ url, status: "Found" })) }),
       );
       if (this.run !== run) return;
+      const sources = tool === "web" ? found : pickShown(found, tool === "videos" && messages.some(({ role, text }) => role === "user" && /youtube/i.test(text)));
       question.search = { tool, query, sources, summary };
-      if (images && !explain) {
-        reply.text = sources.length ? "Here’s what I found:" : "Bing found no images for this. Try other words.";
+      if (tool !== "web" && !explain) {
+        reply.text = sources.length ? "Here’s what I found:" : `Bing found no ${tool} for this. Try other words.`;
         return;
       }
     }
@@ -257,16 +260,23 @@ async function searchWeb(run: Run, query: string): Promise<Found> {
   return found;
 }
 
-// shortcut: reads Bing's results page, which can change or block us; use Brave's image search API if it does
-async function searchImages(query: string): Promise<Found> {
-  const { status, body } = await fetch(`https://www.bing.com/images/search?q=${encodeURIComponent(query)}`, {
+// shortcut: reads Bing's results pages, which can change or block us; use Brave's search API if they do
+async function searchBing(tool: "images" | "videos", query: string): Promise<Found> {
+  const { status, body } = await fetch(`https://www.bing.com/${tool}/search?q=${encodeURIComponent(query)}`, {
     headers: { "User-Agent": BROWSER },
     timeoutMs: 15_000,
   }).catch((error) => {
-    throw new Error(`The image search failed: ${errorText(error)}`);
+    throw new Error(`The search for ${tool} failed: ${errorText(error)}`);
   });
-  if (status !== 200) throw new Error(`The image search failed: Bing answered ${status}`);
-  return { sources: parseImages(body ?? "").slice(0, 24), summary: "" };
+  if (status !== 200) throw new Error(`The search for ${tool} failed: Bing answered ${status}`);
+  const sources = (tool === "images" ? parseImages : parseVideos)(body ?? "");
+  return { sources: sources.slice(0, 24), summary: "" };
+}
+
+// Prefer YouTube when asked for, as Bing mixes in other sites
+function pickShown(found: Source[], youtube: boolean): Source[] {
+  const fitting = found.filter(({ url }) => !youtube || /^https?:\/\/(www\.)?youtu/.test(url));
+  return (fitting.length ? fitting : found).slice(0, SHOWN);
 }
 
 const start = ({ provider, name }: Model, system: string, messages: Message[], format?: object): Promise<number> =>

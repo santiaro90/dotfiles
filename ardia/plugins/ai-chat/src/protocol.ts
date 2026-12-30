@@ -3,9 +3,9 @@ export type Message = { role: "user" | "assistant"; text: string; context?: Cont
 export type Step = { title: string; tool: string; state: "run" | "done" | "fail" | "stop"; ms?: number; detail: string; sites: { url: string; status: string }[] };
 // A web page or an attached file; only pages have a url
 export type Context = { title: string; url?: string; text: string };
-export type Tool = "web" | "images";
-// Images also have a thumbnail on Bing and the full picture on its own site
-export type Source = { title: string; url: string; thumb?: string; image?: string };
+export type Tool = "web" | "images" | "videos";
+// Images and videos have a thumbnail on Bing. Images also have the full picture on its own site
+export type Source = { title: string; url: string; thumb?: string; image?: string; note?: string };
 export type Found = { sources: Source[]; summary: string };
 export type Search = Found & { tool: Tool; query: string };
 // explain: the user also asked something that pictures alone don't answer
@@ -19,8 +19,8 @@ export const SYSTEM = "You are a helpful assistant in a browser side panel. Be b
 function content({ search, ...message }: Message): string {
   const text = attached(message);
   if (!search) return text;
-  // Small models apologise for images they can't see, or make some up, so they never get the results
-  if (search.tool === "images") return `${text}\n\n(The app is already showing the user pictures of ${JSON.stringify(search.query)}. Don't mention or add any: answer only the rest, in words.)`;
+  // Small models apologise for results they can't see, or make some up, so they never get the results
+  if (search.tool !== "web") return `${text}\n\n(The app is already showing the user ${search.tool} of ${JSON.stringify(search.query)}. Don't mention or add any: answer only the rest, in words.)`;
   const sources = search.sources.map(({ title, url }) => `- [${title}](${url})`).join("\n") || "Nothing was found.";
   // Said here and not in SYSTEM, where small models take it to mean every message needs results
   const note = "Answer from these fresh web results. If the user asked for things to read, watch, buy or use, reply with only a bulleted list of the best 3 to 5, each one line: a Markdown link with the page's title as its text, a dash, and at most 10 words. Write nothing before or after the list. Otherwise answer in one to three sentences and link the source. If the results lack the answer, say so in one sentence. Never suggest searching.";
@@ -49,16 +49,17 @@ export const ollamaMessages = (system: string, messages: Message[]): { role: str
 ];
 
 const PLAN = `You decide what an assistant needs before it answers the last user message.
-Reply with JSON only: {"tool": "none" | "web" | "images", "query": "...", "explain": true | false}
+Reply with JSON only: {"tool": "none" | "web" | "images" | "videos", "query": "...", "explain": true | false}
 - "images": the user wants to see pictures, photos or visual references, even if they also ask for something else.
+- "videos": the user wants videos, video tutorials or anything on YouTube, even if they also ask for something else.
 - "web": the user wants links, sources, references or products, or the answer depends on recent or changing facts.
 - "none": anything else, such as writing, code, maths, small talk, general knowledge, or a question about the attached page or file.
 "query" is a short search engine query with no personal details, or "" for "none".
-"explain" is true only if the user also asks for something in words, such as "explain how it works and show me pictures". It is false if they only want to see pictures.`;
+"explain" is true only if the user also asks for something in words, such as "explain how it works and show me pictures". It is false if they only want to see pictures or videos.`;
 
 export const PLAN_FORMAT = {
   type: "object",
-  properties: { tool: { enum: ["none", "web", "images"] }, query: { type: "string" }, explain: { type: "boolean" } },
+  properties: { tool: { enum: ["none", "web", "images", "videos"] }, query: { type: "string" }, explain: { type: "boolean" } },
   required: ["tool", "query", "explain"],
 };
 
@@ -77,14 +78,14 @@ export function planPrompt(provider: Model["provider"], messages: Message[], tod
 export function parsePlan(text: string): Plan {
   try {
     const { tool, query, explain } = JSON.parse(text.match(/\{[^]*\}/)?.[0] ?? "");
-    if ((tool === "web" || tool === "images") && typeof query === "string" && query.trim()) return { tool, query: query.trim(), explain: explain === true };
+    if (["web", "images", "videos"].includes(tool) && typeof query === "string" && query.trim()) return { tool, query: query.trim(), explain: explain === true };
   } catch {}
   return { tool: "none", query: "", explain: false };
 }
 
 export function typedPlan(text: string): Plan | null {
-  const [, kind, query] = text.match(/^\/(web|image)-search\s+([^]+)/) ?? [];
-  return kind ? { tool: kind === "web" ? "web" : "images", query, explain: false } : null;
+  const [, kind, query] = text.match(/^\/(web|image|video)-search\s+([^]+)/) ?? [];
+  return kind ? { tool: kind === "web" ? "web" : (`${kind}s` as Tool), query, explain: false } : null;
 }
 
 // Read the links from the search tool's own output, before a model can rewrite them
@@ -106,21 +107,43 @@ export function parseSearch(line: string): Found | null {
 
 const ENTITIES: Record<string, string> = { quot: '"', amp: "&", lt: "<", gt: ">", "#39": "'" };
 
-// Bing keeps each result as JSON in an attribute of its link
+const decode = (text: string): string => text.replace(/&(quot|amp|lt|gt|#39);/g, (_, name) => ENTITIES[name]);
+// Ardia's plugin runtime has no URL class
+const isLink = (address: unknown): address is string => typeof address === "string" && /^https?:\/\/[^/]/.test(address);
+const unique = (sources: Source[]): Source[] =>
+  sources.filter(({ url, image }, index) => sources.findIndex((other) => (other.image ?? other.url) === (image ?? url)) === index);
+
+// Bing keeps each result as JSON in an attribute
+function attributeJson(attribute: string): any {
+  try {
+    return JSON.parse(decode(attribute));
+  } catch {
+    return {};
+  }
+}
+
 export function parseImages(html: string): Source[] {
   const found = [...html.matchAll(/class="iusc"[^>]*? m="([^"]+)"/g)].flatMap(([, attribute]) => {
-    try {
-      const { t, purl, murl, turl } = JSON.parse(attribute.replace(/&(quot|amp|lt|gt|#39);/g, (_, name) => ENTITIES[name]));
-      // Ardia's plugin runtime has no URL class
-      if (![purl, turl, murl].every((address) => /^https?:\/\/[^/]/.test(address))) return [];
-      // Bing marks the matching words with private-use characters
-      const title = String(t ?? "").replace(/[\ue000-\uf8ff]/g, "").trim();
-      return [{ title: title || purl.split("/")[2], url: purl, thumb: turl, image: murl }];
-    } catch {
-      return [];
-    }
+    const { t, purl, murl, turl } = attributeJson(attribute);
+    if (![purl, turl, murl].every(isLink)) return [];
+    // Bing marks the matching words with private-use characters
+    const title = String(t ?? "").replace(/[\ue000-\uf8ff]/g, "").trim();
+    return [{ title: title || purl.split("/")[2], url: purl, thumb: turl, image: murl }];
   });
-  return found.filter(({ image }, index) => found.findIndex((other) => other.image === image) === index);
+  return unique(found);
+}
+
+export function parseVideos(html: string): Source[] {
+  const found = html.split(' mmeta="').slice(1).flatMap((result) => {
+    const { murl, turl } = attributeJson(result.slice(0, result.indexOf('"')));
+    const [, title] = result.match(/class="mc_vtvc_title[^"]*"[^>]*? title="([^"]+)"/) ?? [];
+    if (!title || !isLink(murl) || !isLink(turl)) return [];
+    const [, length] = result.match(/class="(?:meta_dr_content|mc_bc_rc items)">([^<]+)</) ?? [];
+    const [, channel] = result.match(/class="mc_vtvc_meta_row_channel">([^<]+)</) ?? [];
+    const note = [length, channel].filter(Boolean).map(decode).join(" · ");
+    return [{ title: decode(title), url: murl, thumb: turl.replace(/&W=\d+&H=\d+$/, ""), note }];
+  });
+  return unique(found);
 }
 
 export function parseGptModels(text: string): Option[] {

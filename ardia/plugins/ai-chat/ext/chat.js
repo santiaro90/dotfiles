@@ -73,14 +73,14 @@ function sourceLink({ title, url }) {
 }
 
 const MAX_SOURCES = 6;
-const MAX_SHOTS = 8;
 
-function figure({ title, url, thumb, image }) {
+function figure({ title, url, thumb, image, note }) {
   const element = document.createElement("figure");
-  const shot = document.createElement("button");
-  shot.type = "button";
+  const shot = image ? document.createElement("button") : sourceLink({ title, url });
+  if (image) shot.type = "button";
   shot.className = "shot loading";
-  shot.ariaLabel = `Enlarge image: ${title}`;
+  shot.ariaLabel = `${image ? "Enlarge image" : "Open video"}: ${title}`;
+  shot.replaceChildren();
   const picture = new Image();
   picture.alt = "";
   picture.referrerPolicy = "no-referrer";
@@ -96,8 +96,9 @@ function figure({ title, url, thumb, image }) {
   name.textContent = title;
   const site = sourceLink({ title: new URL(url).hostname.replace(/^www\./, ""), url });
   const caption = document.createElement("figcaption");
-  caption.append(name, site);
+  caption.append(name, ...(note ? [note] : []), site);
   element.append(shot, caption);
+  if (!image) return element;
   shot.onclick = () => {
     const view = $("view");
     const full = view.querySelector("img");
@@ -126,10 +127,10 @@ const grids = new Map();
 function drawSources({ tool, sources }) {
   const id = JSON.stringify([tool, sources]);
   if (!grids.has(id)) {
-    const images = tool === "images";
+    const images = tool !== "web";
     const element = document.createElement(images ? "div" : "ul");
     element.className = images ? "shots" : "sources";
-    element.append(...(images ? sources.slice(0, MAX_SHOTS).map(figure) : sources.slice(0, MAX_SOURCES).map(sourceItem)));
+    element.append(...(images ? sources.map(figure) : sources.slice(0, MAX_SOURCES).map(sourceItem)));
     grids.set(id, element);
   }
   return grids.get(id);

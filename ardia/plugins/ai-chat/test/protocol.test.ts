@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Lines, claudePrompt, knownLinks, ollamaMessages, parseGptModels, parseImages, parseLine, parsePlan, parseSearch, planPrompt, typedPlan } from "../src/protocol.ts";
+import { Lines, claudePrompt, knownLinks, ollamaMessages, parseGptModels, parseImages, parseLine, parsePlan, parseSearch, parseVideos, planPrompt, typedPlan } from "../src/protocol.ts";
 import type { Message } from "../src/protocol.ts";
 
 const page = { title: 'A "b"', url: "https://a.test", text: "body" };
@@ -78,6 +78,15 @@ test("image results come from Bing's page", () => {
   const html = [good, good, { ...good, murl: "javascript:x" }, { t: "no links" }].map(cell).join("\n");
   assert.deepEqual(parseImages(html), [{ title: "A cat &amp; dog", url: good.purl, thumb: good.turl, image: good.murl }]);
   assert.deepEqual(parseImages("<html>blocked</html>"), []);
+});
+
+test("video results come from Bing's page", () => {
+  const cell = (murl: string, title: string) =>
+    `<div id="v" mmeta="${JSON.stringify({ murl, turl: "https://ts3.mm.bing.net/th?id=1&pid=15.1&W=160&H=120" }).replaceAll("&", "&amp;").replaceAll('"', "&quot;")}"><span class="mc_bc_rc items">8:59</span><div class="mc_vtvc_title b_promtxt" title="${title}">x</div><span class="mc_vtvc_meta_row_channel">Me &amp; you</span></div>`;
+  const good = "https://www.youtube.com/watch?v=1";
+  const html = [cell(good, "Arms &quot;101&quot;"), cell(good, "again"), cell("javascript:x", "bad")].join("");
+  assert.deepEqual(parseVideos(html), [{ title: 'Arms "101"', url: good, thumb: "https://ts3.mm.bing.net/th?id=1&pid=15.1", note: "8:59 · Me & you" }]);
+  assert.deepEqual(typedPlan("/video-search cats"), { tool: "videos", query: "cats", explain: false });
 });
 
 test("GPT replies, failures and models parse", () => {
