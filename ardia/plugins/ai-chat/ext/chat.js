@@ -8,7 +8,8 @@ const params = new URLSearchParams(location.search);
 const tabId = params.has("tab") ? Number(params.get("tab")) : null;
 
 // Each tab has one conversation, in the panel or full window, until the tab closes
-const key = `tab ${tabId ?? (await chrome.tabs.getCurrent()).id}`;
+const ownTab = tabId === null ? await chrome.tabs.getCurrent() : null;
+const key = `tab ${tabId ?? ownTab.id}`;
 let page = null; // the tab beside this panel
 let context = tabId === null ? null : { page: true }; // { page: true } or { title, text } for a file
 let state = { messages: [], models: [], busy: false };
@@ -377,6 +378,21 @@ bridge.on("state", (next) => {
   if (next.key !== key) return;
   state = next;
   draw();
+});
+
+// A link opens in the tab this chat belongs to. With cmd, ctrl or shift it opens elsewhere, as usual
+document.addEventListener("click", async (event) => {
+  const link = event.target.closest("a[href]");
+  if (!link || !/^https?:$/.test(link.protocol) || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  $("view").close();
+  const id = tabId ?? ownTab.id;
+  if (tabId === null) {
+    // Not awaited: open() must run while the click still counts as a user gesture
+    chrome.sidePanel.setOptions({ tabId: id, path: `chat.html?tab=${id}`, enabled: true });
+    await chrome.sidePanel.open({ tabId: id });
+  }
+  chrome.tabs.update(id, { url: link.href });
 });
 
 $("box").onsubmit = (event) => {
