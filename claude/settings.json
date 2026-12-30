@@ -91,6 +91,7 @@
   "tui": "fullscreen",
   "theme": "custom:catppuccin",
   "editorMode": "normal",
+  "autoCompactEnabled": false,
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true
 }
