@@ -50,6 +50,98 @@ function copyButton(getText) {
   return button;
 }
 
+const comparable = (url) => {
+  try {
+    const { origin, pathname, search } = new URL(url);
+    return origin + pathname.replace(/\/$/, "") + search;
+  } catch {
+    return null;
+  }
+};
+
+const sanitizer = new Sanitizer();
+// An image address written by a model could leak the chat to its server
+for (const tag of ["img", "picture", "source", "video", "audio"]) sanitizer.removeElement(tag);
+
+function sourceLink({ title, url }) {
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noreferrer";
+  link.textContent = title || url;
+  return link;
+}
+
+const MAX_SOURCES = 6;
+const MAX_SHOTS = 8;
+
+function figure({ title, url, thumb, image }) {
+  const element = document.createElement("figure");
+  const shot = document.createElement("button");
+  shot.type = "button";
+  shot.className = "shot loading";
+  shot.ariaLabel = `Enlarge image: ${title}`;
+  const picture = new Image();
+  picture.alt = "";
+  picture.referrerPolicy = "no-referrer";
+  picture.onload = () => shot.classList.remove("loading");
+  picture.onerror = () => {
+    shot.classList.remove("loading");
+    shot.disabled = true;
+    shot.textContent = "Image unavailable";
+  };
+  picture.src = thumb;
+  shot.append(picture);
+  const name = document.createElement("span");
+  name.textContent = title;
+  const site = sourceLink({ title: new URL(url).hostname.replace(/^www\./, ""), url });
+  const caption = document.createElement("figcaption");
+  caption.append(name, site);
+  element.append(shot, caption);
+  shot.onclick = () => {
+    const view = $("view");
+    const full = view.querySelector("img");
+    // The full picture is on the source's own server, which can refuse it
+    full.onerror = () => {
+      full.onerror = null;
+      full.src = thumb;
+    };
+    full.src = image.replace(/^http:/, "https:");
+    const link = view.querySelector("a");
+    link.href = url;
+    link.textContent = `${title} · ${site.textContent}`;
+    view.showModal();
+  };
+  return element;
+}
+
+function sourceItem(source) {
+  const item = document.createElement("li");
+  item.append(sourceLink(source));
+  return item;
+}
+
+// A streaming reply is redrawn many times, so keep its images instead of loading them again
+const grids = new Map();
+function drawSources({ tool, sources }) {
+  const id = JSON.stringify([tool, sources]);
+  if (!grids.has(id)) {
+    const images = tool === "images";
+    const element = document.createElement(images ? "div" : "ul");
+    element.className = images ? "shots" : "sources";
+    element.append(...(images ? sources.slice(0, MAX_SHOTS).map(figure) : sources.slice(0, MAX_SOURCES).map(sourceItem)));
+    grids.set(id, element);
+  }
+  return grids.get(id);
+}
+
+function make(tag, className, ...children) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  element.append(...children);
+  return element;
+}
+
 function render(message) {
   const element = document.createElement("div");
   const text = document.createElement("div");
@@ -69,10 +161,20 @@ function render(message) {
   }
   element.className = message.error ? "bot error" : "bot";
   if (message.error) text.textContent = message.text;
-  else text.setHTML(marked.parse(message.text));
+  else text.setHTML(marked.parse(message.text), { sanitizer });
+  const known = new Set(state.links?.map(comparable));
   for (const link of text.querySelectorAll("a")) {
+    if (!known.has(comparable(link.href))) link.replaceWith(...link.childNodes);
     link.target = "_blank";
     link.rel = "noreferrer";
+  }
+  if (message.search && !message.error) {
+    const { query, sources } = message.search;
+    const used = document.createElement("div");
+    used.className = "context";
+    used.textContent = sources.length ? `Searched the web for “${query}”` : `No web results for “${query}”`;
+    text.before(used);
+    if (sources.length) text.after(drawSources(message.search));
   }
   element.append(copyButton(() => plainText(text)));
   return element;
@@ -96,13 +198,6 @@ function drawMessages(messages) {
 }
 
 const modelId = ({ provider, name }) => `${provider}/${name}`;
-
-function make(tag, className, ...children) {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  element.append(...children);
-  return element;
-}
 
 const PROVIDERS = {
   claude: { name: "Claude", where: "Anthropic · runs in the cloud" },
@@ -169,6 +264,7 @@ function draw() {
   $("greeting").hidden = state.messages.length > 0;
   $("greeting").textContent = page ? "Ask about this page" : "What can I help you with?";
   $("dots").hidden = !state.busy || Boolean(state.messages.at(-1)?.text);
+  $("status").textContent = state.status ?? "";
   $("clear").hidden = !state.messages.length;
   $("chip").hidden = !context;
   $("chip-name").textContent = onPage ? `Current page: ${page?.title ?? ""}` : context?.title ?? "";
@@ -246,6 +342,7 @@ $("draft").onkeydown = (event) => {
 };
 $("stop").onclick = () => send("stop");
 $("clear").onclick = () => {
+  grids.clear();
   send("clear");
   $("draft").focus();
 };

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Lines, claudePrompt, ollamaMessages, parseGptModels, parseLine } from "../src/protocol.ts";
+import { Lines, claudePrompt, knownLinks, ollamaMessages, parseGptModels, parseImages, parseLine, parsePlan, parseSearch, planPrompt, typedPlan } from "../src/protocol.ts";
 import type { Message } from "../src/protocol.ts";
 
 const page = { title: 'A "b"', url: "https://a.test", text: "body" };
@@ -38,6 +38,46 @@ test("both providers' streams parse", () => {
   assert.equal(parseLine("ollama", '{"message":{"content":"y"}}').text, "y");
   assert.equal(parseLine("ollama", '{"error":"no model"}').error, "no model");
   assert.deepEqual(parseLine("claude", "not json"), {});
+});
+
+test("a local model plans without seeing the page", () => {
+  const { prompt } = planPrompt("ollama", history, "today");
+  assert.doesNotMatch(prompt, /body|A \\"b|a\.test|boom/);
+  const stopped: Message[] = [{ role: "user", text: "old" }, { role: "user", text: "new" }];
+  assert.doesNotMatch(planPrompt("ollama", stopped, "today").prompt, /old/);
+  assert.match(prompt, /web page is attached[^]*three/);
+  assert.match(planPrompt("claude", history, "today").prompt, /titled "A \\"b\\""/);
+});
+
+test("plans fall back to no search", () => {
+  assert.deepEqual(parsePlan('```json\n{"tool":"web","query":" x "}\n```'), { tool: "web", query: "x", explain: false });
+  for (const bad of ["", "no", '{"tool":"web","query":""}', '{"tool":"rm","query":"x"}']) assert.equal(parsePlan(bad).tool, "none");
+  assert.deepEqual(typedPlan("/image-search red cars"), { tool: "images", query: "red cars", explain: false });
+  assert.equal(typedPlan("what is /web-search for?"), null);
+});
+
+test("links come from the search output, and only real ones are known", () => {
+  const links = JSON.stringify([{ title: "A", url: "https://x.test/a" }, { title: "A", url: "https://x.test/a" }, { title: "B", url: "javascript:alert(1)" }]);
+  const content = `Web search results for query: "q"\n\nLinks: ${links}\n\nSome facts.\n\nREMINDER: cite`;
+  const found = parseSearch(JSON.stringify({ type: "user", message: { content: [{ type: "tool_result", content }] } }));
+  assert.deepEqual(found, { sources: [{ title: "A", url: "https://x.test/a" }], summary: "Some facts." });
+  assert.equal(parseSearch('{"type":"user","message":{"content":[{"type":"tool_result","is_error":true,"content":"no"}]}}'), null);
+  const messages: Message[] = [
+    { role: "user", text: "see https://u.test", search: { ...found!, tool: "web", query: "q" } },
+    { role: "assistant", text: "https://made.up" },
+  ];
+  assert.deepEqual(knownLinks(messages), ["https://u.test", "https://x.test/a"]);
+  assert.match(claudePrompt(messages.slice(0, 1)), /<results query="q">\n- \[A\]\(https:\/\/x\.test\/a\)\n\nSome facts\.\n<\/results>\n\(.*\)\n\nsee/);
+  const pictures = claudePrompt([{ role: "user", text: "see", search: { ...found!, tool: "images", query: "q" } }]);
+  assert.doesNotMatch(pictures, /x\.test|Some facts/);
+});
+
+test("image results come from Bing's page", () => {
+  const cell = (data: object) => `<a class="iusc" style="" m="${JSON.stringify(data).replaceAll("&", "&amp;").replaceAll('"', "&quot;")}" href="#">`;
+  const good = { t: "A \ue000cat\ue001 &amp; dog", purl: "https://a.test/p", murl: "https://a.test/i.jpg", turl: "https://ts2.mm.bing.net/th?id=1&pid=2" };
+  const html = [good, good, { ...good, murl: "javascript:x" }, { t: "no links" }].map(cell).join("\n");
+  assert.deepEqual(parseImages(html), [{ title: "A cat &amp; dog", url: good.purl, thumb: good.turl, image: good.murl }]);
+  assert.deepEqual(parseImages("<html>blocked</html>"), []);
 });
 
 test("GPT replies, failures and models parse", () => {

@@ -1,6 +1,7 @@
 import { broadcast, list as extensions, message, reply } from "ardia/extensions";
 import { fired, register, unregister } from "ardia/shortcuts";
 import { active, activeChanged, open, updated } from "ardia/tabs";
+import { knownLinks } from "./protocol.ts";
 import { forget, loadLastModel, loadModels, models, onChange, sessionFor } from "./session.ts";
 
 const OPEN = "ai-chat.open";
@@ -15,7 +16,12 @@ function stateOf(key: string) {
     model,
     models,
     busy: run !== null,
-    messages: messages.map(({ role, text, error, context }) => ({ role, text, error, context: context?.title })),
+    status: run?.status,
+    links: knownLinks(messages),
+    messages: messages.map(({ role, text, error, context }, index) => {
+      const { tool, query, sources } = (role === "assistant" && messages[index - 1]?.search) || {};
+      return { role, text, error, context: context?.title, search: tool && { tool, query, sources } };
+    }),
   };
 }
 

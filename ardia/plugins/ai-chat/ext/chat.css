@@ -63,7 +63,7 @@ header .row { color: var(--ink-muted) }
 
 .me { align-self: flex-end; max-width: 85%; display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1) }
 .me .text { background: var(--bg-subtle); padding: 10px var(--space-4); border-radius: var(--radius-xl) var(--radius-xl) var(--radius-sm) var(--radius-xl); white-space: pre-wrap; overflow-wrap: anywhere }
-.me .context { font-size: 12px; line-height: 16px; color: var(--ink-muted) }
+.context { font-size: 12px; line-height: 16px; color: var(--ink-muted) }
 .bot { display: flex; flex-direction: column; gap: 10px; min-width: 0 }
 .bot .copy { margin-left: -8px }
 .error .text { color: var(--danger) }
@@ -83,12 +83,29 @@ header .row { color: var(--ink-muted) }
 .bot :is(td, th) { border: 1px solid var(--border); padding: var(--space-1) var(--space-2); text-align: left }
 .bot blockquote { color: var(--ink-muted); padding-left: var(--space-3); border-left: 2px solid var(--border) }
 
-#dots { flex-direction: row; gap: 5px; padding: 6px 0 }
+#dots { flex-direction: row; align-items: center; gap: 5px; padding: 6px 0 }
 #dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-muted); animation: pulse 1s infinite alternate }
 #dots i:nth-child(2) { animation-delay: .2s }
 #dots i:nth-child(3) { animation-delay: .4s }
+#status { margin-left: 5px; font-size: 14px; line-height: 20px; color: var(--ink-muted); overflow-wrap: anywhere }
 @keyframes pulse { from { opacity: .25 } }
-@media (prefers-reduced-motion: reduce) { #dots i { animation: none } }
+@media (prefers-reduced-motion: reduce) { #dots i, .shot.loading { animation: none } }
+
+.sources { margin: 0; font-size: 13px; line-height: 20px }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px }
+.shots figure { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1) }
+.shot { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-subtle); color: var(--ink-muted); font-size: 12px }
+.shot:disabled { cursor: default }
+.shot.loading { animation: pulse 1s infinite alternate }
+.shot img { width: 100%; height: 100%; object-fit: cover }
+.shots figcaption { display: flex; flex-direction: column; font-size: 12px; line-height: 16px }
+.shots figcaption > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.shots a { color: var(--ink-muted) }
+#view { max-width: min(720px, 92vw); padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-surface); color: var(--ink) }
+#view::backdrop { background: rgb(22 22 24 / .8) }
+#view img { display: block; max-width: 100%; max-height: 70vh; margin: 0 auto var(--space-3); border-radius: var(--radius-md) }
+#view a { color: var(--accent); overflow-wrap: anywhere }
+#view form { display: flex; justify-content: flex-end; margin-top: var(--space-2) }
 
 footer { padding: 0 var(--space-6) 14px }
 #box { max-width: 720px; margin: 0 auto; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--bg-surface); padding: 10px; box-shadow: var(--shadow-raised); display: flex; flex-direction: column; gap: 6px }

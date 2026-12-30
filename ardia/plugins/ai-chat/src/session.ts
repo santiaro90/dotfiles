@@ -1,16 +1,20 @@
 import { chunk, close, end, fetch } from "ardia/net";
 import { closeStdin, exit, kill, output, spawn, write } from "ardia/process";
 import { get, set } from "ardia/storage";
-import { Lines, SYSTEM, claudePrompt, ollamaMessages, parseGptModels, parseLine } from "./protocol.ts";
-import type { Context, Message, Model, Option } from "./protocol.ts";
+import { Lines, PLAN_FORMAT, SYSTEM, claudePrompt, ollamaMessages, parseGptModels, parseImages, parseLine, parsePlan, parseSearch, planPrompt, typedPlan } from "./protocol.ts";
+import type { Context, Found, Message, Model, Option, Plan, Search } from "./protocol.ts";
 
 const OLLAMA = "http://localhost:11434/api";
 const CLAUDE: Option[] = ["Fable", "Opus", "Sonnet", "Haiku"].map((name) => ({ provider: "claude", name: name.toLowerCase(), label: `Claude ${name}` }));
 // The UI caps a page or file at 40,000 characters, about 10k tokens
 const CONTEXT_TOKENS = 16_384;
 
+const BROWSER = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36";
+const SEARCH = "You are a search tool. Search the web once for exactly the text you are given.";
+
 type Provider = Model["provider"];
-type Run = { cancel: () => void };
+// A reply takes up to three steps in turn: plan, search, answer
+type Run = { status: string; cancel: () => void };
 type Job = { provider: Provider; id?: number; lines: Lines; stderr: string; error?: string; early: (() => void)[]; hear: (line: string, text: string) => void; settle: (error?: string) => void };
 
 const errorText = (error: unknown): string => (error instanceof Error ? error.message : String(error));
@@ -43,23 +47,39 @@ export class Session {
 
   async ask(text: string, context?: Context): Promise<void> {
     if (!text.trim() || this.run) return;
-    const run: Run = { cancel: () => {} };
+    const run: Run = { status: "Writing a reply", cancel: () => {} };
     const question: Message = { role: "user", text: text.trim() };
     // The conversation is resent every time, so don't repeat an unchanged page or file
     if (context && !this.messages.some((message) => message.context?.text === context.text)) question.context = context;
     this.messages.push(question, { role: "assistant", text: "" });
     this.update({ run });
     try {
-      await this.reply(run);
+      await this.reply(run, question);
       if (this.run === run) this.finish();
     } catch (error) {
       if (this.run === run) this.finish(errorText(error));
     }
   }
 
-  async reply(run: Run): Promise<void> {
+  async reply(run: Run, question: Message): Promise<void> {
     const { model, messages } = this;
     const reply = messages[messages.length - 1];
+    const { tool, query, explain } = typedPlan(question.text) ?? (await plan(run, plannerFor(model), messages));
+    if (this.run !== run) return;
+    if (tool !== "none") {
+      const images = tool === "images";
+      run.status = `Searching the web for ${images ? "images of " : ""}“${query}”`;
+      this.update();
+      const { sources, summary } = await (images ? searchImages(query) : searchWeb(run, query));
+      if (this.run !== run) return;
+      question.search = { tool, query, sources, summary };
+      if (images && !explain) {
+        reply.text = sources.length ? "Here’s what I found:" : "Bing found no images for this. Try other words.";
+        return;
+      }
+    }
+    run.status = "Writing a reply";
+    this.update();
     await listen(run, model.provider, start(model, SYSTEM, messages), (_line, text) => {
       if (!text) return;
       reply.text += text;
@@ -168,12 +188,50 @@ end.on(({ id, error }) =>
   }),
 );
 
-const start = ({ provider, name }: Model, system: string, messages: Message[]): Promise<number> =>
+// The hosted providers plan with their small, fast model
+function plannerFor(model: Model): Model {
+  if (model.provider === "claude") return { provider: "claude", name: "haiku" };
+  return (model.provider === "gpt" && models.find(({ name }) => name.endsWith("-luna"))) || model;
+}
+
+async function plan(run: Run, model: Model, messages: Message[]): Promise<Plan> {
+  const { system, prompt } = planPrompt(model.provider, messages, new Date().toDateString());
+  let reply = "";
+  await listen(run, model.provider, start(model, system, [{ role: "user", text: prompt }], PLAN_FORMAT), (_line, text) => (reply += text));
+  return parsePlan(reply);
+}
+
+// Claude does the searching whichever model is answering, and only sees the query
+async function searchWeb(run: Run, query: string): Promise<Found> {
+  let found: Found | null = null;
+  await listen(run, "claude", startClaude("haiku", SEARCH, query, "WebSearch"), (line) => {
+    found ??= parseSearch(line);
+    if (found) run.cancel();
+  }).catch((error) => {
+    throw new Error(`The web search failed: ${errorText(error)}`);
+  });
+  if (!found) throw new Error("The web search didn't return anything. Ask again to retry.");
+  return found;
+}
+
+// shortcut: reads Bing's results page, which can change or block us; use Brave's image search API if it does
+async function searchImages(query: string): Promise<Found> {
+  const { status, body } = await fetch(`https://www.bing.com/images/search?q=${encodeURIComponent(query)}`, {
+    headers: { "User-Agent": BROWSER },
+    timeoutMs: 15_000,
+  }).catch((error) => {
+    throw new Error(`The image search failed: ${errorText(error)}`);
+  });
+  if (status !== 200) throw new Error(`The image search failed: Bing answered ${status}`);
+  return { sources: parseImages(body ?? "").slice(0, 24), summary: "" };
+}
+
+const start = ({ provider, name }: Model, system: string, messages: Message[], format?: object): Promise<number> =>
   provider === "claude"
     ? startClaude(name, system, claudePrompt(messages))
     : provider === "gpt"
       ? startGpt(name, system, claudePrompt(messages))
-      : startOllama(name, ollamaMessages(system, messages));
+      : startOllama(name, ollamaMessages(system, messages), format);
 
 async function run(program: string, args: string[], prompt: string): Promise<number> {
   const { id } = await spawn(program, args, {});
@@ -182,8 +240,8 @@ async function run(program: string, args: string[], prompt: string): Promise<num
   return id;
 }
 
-const startClaude = (model: string, system: string, prompt: string) =>
-  run("claude", ["-p", "--model", model, "--effort", "low", "--tools", "", "--safe-mode", "--no-session-persistence", "--system-prompt", system, "--output-format", "stream-json", "--verbose", "--include-partial-messages"], prompt);
+const startClaude = (model: string, system: string, prompt: string, tools = "") =>
+  run("claude", ["-p", "--model", model, "--effort", "low", "--tools", tools, "--allowedTools", tools, "--safe-mode", "--no-session-persistence", "--system-prompt", system, "--output-format", "stream-json", "--verbose", "--include-partial-messages"], prompt);
 
 // Codex is an agent: without its tool host it can't run commands or read files, whatever a page tells it
 const NO_TOOLS = ["code_mode_host", "shell_tool", "unified_exec", "view_image", "apps", "browser_use", "computer_use", "multi_agent", "plugins", "image_generation", "hooks"].flatMap((name) => ["--disable", name]);
@@ -191,10 +249,10 @@ const NO_TOOLS = ["code_mode_host", "shell_tool", "unified_exec", "view_image", 
 const startGpt = (model: string, system: string, prompt: string) =>
   run("codex", ["exec", "--json", "--ephemeral", "--ignore-user-config", "--ignore-rules", "--skip-git-repo-check", "-C", "/var/empty", "-s", "read-only", "--web-search", "disabled", "--no-subagents", ...NO_TOOLS, "-c", `developer_instructions=${JSON.stringify(system)}`, "-m", model, "--effort", "low", "-"], prompt);
 
-async function startOllama(model: string, messages: { role: string; content: string }[]): Promise<number> {
+async function startOllama(model: string, messages: { role: string; content: string }[], format?: object): Promise<number> {
   const { id, status, body } = await fetch(`${OLLAMA}/chat`, {
     method: "POST",
-    body: JSON.stringify({ model, messages, think: false, options: { num_ctx: CONTEXT_TOKENS } }),
+    body: JSON.stringify({ model, messages, format, think: false, options: { num_ctx: CONTEXT_TOKENS, ...(format && { temperature: 0 }) } }),
     stream: true,
     timeoutMs: 600_000,
   });
@@ -209,7 +267,7 @@ async function ollamaModels(): Promise<Option[]> {
 
 async function gptModels(): Promise<Option[]> {
   let text = "";
-  const unused: Run = { cancel: () => {} };
+  const unused: Run = { status: "", cancel: () => {} };
   await listen(unused, "gpt", run("codex", ["debug", "models"], ""), (line) => (text += line));
   return parseGptModels(text);
 }

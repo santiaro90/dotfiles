@@ -7,7 +7,7 @@
   "main": "src/main.ts",
   "capabilities": {
     "process": ["claude", "codex"],
-    "net": ["localhost"],
+    "net": ["localhost", "www.bing.com"],
     "tabs": true,
     "shortcuts": true,
     "extensions": true

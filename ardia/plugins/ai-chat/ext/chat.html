@@ -14,7 +14,7 @@
 <main id="log" aria-live="polite">
   <h1 id="greeting"></h1>
   <div id="messages" class="col"></div>
-  <div id="dots" class="col" role="img" aria-label="Assistant is writing" hidden><i></i><i></i><i></i></div>
+  <div id="dots" class="col" role="status" hidden><i></i><i></i><i></i><span id="status"></span></div>
 </main>
 <footer>
   <form id="box">
@@ -39,6 +39,11 @@
   <div id="providers" role="tablist" aria-label="Provider"></div>
   <div id="models" role="tabpanel"></div>
 </div>
+<dialog id="view" closedby="any" aria-label="Image preview">
+  <img alt="" referrerpolicy="no-referrer">
+  <a target="_blank" rel="noreferrer"></a>
+  <form method="dialog"><button class="row">Close</button></form>
+</dialog>
 <template id="copy">
   <button type="button" class="ic copy" aria-label="Copy message" title="Copy message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button>
 </template>
