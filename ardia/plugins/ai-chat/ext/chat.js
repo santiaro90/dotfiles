@@ -179,7 +179,7 @@ function drawSteps(steps, index) {
   return section;
 }
 
-function render(message, index) {
+function render(message, index, writing) {
   const element = document.createElement("div");
   const text = document.createElement("div");
   text.className = "text";
@@ -216,7 +216,9 @@ function render(message, index) {
     used.className = "context";
     used.textContent = sources.length ? `Searched the web for “${query}”` : `No web results for “${query}”`;
     text.before(used);
-    if (sources.length) text.after(drawSources(message.search));
+    // A reply that links its sources doesn't need them listed again
+    const listed = message.search.tool === "web" && (writing || text.querySelector("a"));
+    if (sources.length && !listed) text.after(drawSources(message.search));
   }
   element.append(copyButton(() => plainText(text)));
   return element;
@@ -229,9 +231,10 @@ function drawMessages(messages) {
   const shown = messages.filter(({ text, steps }) => text || (state.debug && steps?.length));
   shown.forEach((message, index) => {
     const { steps, ...rest } = message;
-    const signature = JSON.stringify(state.debug ? message : rest);
+    const writing = state.busy && index === shown.length - 1;
+    const signature = JSON.stringify([state.debug ? message : rest, writing]);
     if (drawn[index] === signature) return;
-    const element = render(message, index);
+    const element = render(message, index, writing);
     if (list.children[index]) list.children[index].replaceWith(element);
     else list.append(element);
     drawn[index] = signature;
