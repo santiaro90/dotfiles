@@ -4,6 +4,7 @@
 status=0
 
 for id in \
+    aeblfdkhhhdcdjpifhhbdiojplfjncoa `# 1Password` \
     fcoeoabgfenejglbffodgkkbkcdhcgfn `# Claude` \
     hehggadaopoacecdllhhajmbjkdcmajg `# ChatGPT` \
     jfgfiigpkhlkbnfnbobbkinehhfdhndo `# Page Assist`; do

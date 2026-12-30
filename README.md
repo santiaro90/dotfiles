@@ -28,8 +28,8 @@ By hand afterwards:
   Code and Codex can drive it.
   Its installer rejects a symlinked `~/.claude`, so link the skill for Claude by hand:
   `ln -s ~/.agents/skills/ardia ~/.claude/skills/ardia`.
-- Run `scripts/ardia.sh` and add the Claude, ChatGPT and Page Assist extensions from the pages
-  it opens. Sign in to the first two, and pick `qwen3.5:9b` in Page Assist.
+- Run `scripts/ardia.sh` and add the 1Password, Claude, ChatGPT and Page Assist extensions from
+  the pages it opens. Sign in to the first three, and pick `qwen3.5:9b` in Page Assist.
 - Set the text size in System Settings > Accessibility > Display.
 - Install Xcode, Numbers, DaVinci Resolve, AmpliTube and LightCraft.
 
