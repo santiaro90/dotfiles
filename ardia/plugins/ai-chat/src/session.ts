@@ -80,6 +80,11 @@ export class Session {
     if (run.id !== undefined) abort(run.provider, run.id);
   }
 
+  clear(): void {
+    this.stop();
+    this.update({ messages: [] });
+  }
+
   pick(model: Model): void {
     lastModel = model;
     this.update({ model });

@@ -54,6 +54,8 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 :is(.ic, .row, select):hover { background: var(--bg-hover); color: var(--ink) }
 :is(.ic, .row, select):active { background: var(--bg-pressed) }
 
+header { display: flex; justify-content: flex-end; min-height: 44px; padding: var(--space-2) var(--space-2) 0 }
+header .row { color: var(--ink-muted) }
 #log { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6) }
 #greeting { margin: auto; text-align: center; font: 500 32px/40px var(--font-serif); text-wrap: balance }
 .col { width: 100%; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-6) }

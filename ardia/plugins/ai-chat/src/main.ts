@@ -40,6 +40,7 @@ message.on(async ({ client, topic, payload, requestId }) => {
   const session = sessionFor(key);
   if (topic === "ask") session.ask(text, context);
   if (topic === "stop") session.stop();
+  if (topic === "clear") session.clear();
   if (topic === "pick") session.pick(model);
   if (topic === "state" && requestId !== null) {
     await loadModels();

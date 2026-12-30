@@ -126,6 +126,7 @@ function draw() {
   $("greeting").hidden = state.messages.length > 0;
   $("greeting").textContent = page ? "Ask about this page" : "What can I help you with?";
   $("dots").hidden = !state.busy || Boolean(state.messages.at(-1)?.text);
+  $("clear").hidden = !state.messages.length;
   $("chip").hidden = !context;
   $("chip-name").textContent = onPage ? `Current page: ${page?.title ?? ""}` : context?.title ?? "";
   $("add-page").hidden = !page || Boolean(onPage);
@@ -201,6 +202,10 @@ $("draft").onkeydown = (event) => {
   ask();
 };
 $("stop").onclick = () => send("stop");
+$("clear").onclick = () => {
+  send("clear");
+  $("draft").focus();
+};
 $("model").onchange = ({ target }) => send("pick", { model: state.models.find((model) => modelId(model) === target.value) });
 $("add-page").onclick = () => {
   context = { page: true };
