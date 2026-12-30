@@ -95,12 +95,9 @@ export function sessionFor(key: string): Session {
   return session;
 }
 
-export function forget(prefix: string): void {
-  for (const [key, session] of sessions) {
-    if (!key.startsWith(prefix)) continue;
-    session.stop();
-    sessions.delete(key);
-  }
+export function forget(key: string): void {
+  sessions.get(key)?.stop();
+  sessions.delete(key);
 }
 
 // Events can arrive before spawn or fetch returns the id they belong to

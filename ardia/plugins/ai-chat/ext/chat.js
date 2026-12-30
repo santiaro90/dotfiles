@@ -7,9 +7,10 @@ const bridge = globalThis.ardiaPluginBridge;
 const params = new URLSearchParams(location.search);
 const tabId = params.has("tab") ? Number(params.get("tab")) : null;
 
-let key = `chat ${params.get("chat")}`;
+// Each tab has one conversation, in the panel or full window, until the tab closes
+const key = `tab ${tabId ?? (await chrome.tabs.getCurrent()).id}`;
 let page = null; // the tab beside this panel
-let context = null; // { page: true } or { title, text } for a file
+let context = tabId === null ? null : { page: true }; // { page: true } or { title, text } for a file
 let state = { messages: [], models: [], busy: false };
 
 const send = (topic, payload) => bridge.send(topic, { key, ...payload });
@@ -147,7 +148,6 @@ async function readPage() {
 async function ask() {
   const text = $("draft").value.trim();
   if (!text || state.busy) return;
-  const to = key;
   let attached = context;
   if (context?.page) {
     try {
@@ -157,7 +157,6 @@ async function ask() {
       return;
     }
   }
-  if (key !== to) return;
   $("draft").value = "";
   $("log").scrollTop = $("log").scrollHeight;
   send("ask", { text, context: attached ?? undefined });
@@ -172,26 +171,16 @@ function notice(text) {
 }
 
 async function load() {
-  const wanted = key;
   try {
-    const next = await bridge.request("state", { key });
-    if (key === wanted) state = next;
+    state = await bridge.request("state", { key });
     draw();
   } catch {
     setTimeout(load, 1000);
   }
 }
 
-// Each address in a tab has its own conversation
 async function follow() {
   page = await chrome.tabs.get(tabId);
-  const next = `tab ${tabId} ${(page.url ?? "").split("#")[0]}`;
-  if (next !== key) {
-    key = next;
-    context = { page: true };
-    state = { ...state, messages: [], busy: false };
-    await load();
-  }
   draw();
 }
 
@@ -232,9 +221,10 @@ $("file").onchange = async ({ target }) => {
   draw();
 };
 
-if (tabId === null) load();
-else {
+load();
+if (tabId !== null) {
   chrome.tabs.onUpdated.addListener((id) => id === tabId && follow());
+  chrome.runtime.onMessage.addListener(({ close }) => close === tabId && window.close());
   follow();
 }
 draw();
