@@ -1,7 +1,7 @@
 import { chunk, close, end, fetch } from "ardia/net";
 import { closeStdin, exit, kill, output, spawn, write } from "ardia/process";
 import { get, set } from "ardia/storage";
-import { Lines, PLAN_FORMAT, SYSTEM, claudePrompt, ollamaMessages, parseGptModels, parseImages, parseLine, parsePlan, parseSearch, parseVideos, planPrompt, typedPlan } from "./protocol.ts";
+import { Lines, PLAN_FORMAT, SYSTEM, claudePrompt, ollamaMessages, parseGptModels, parseGptSearch, parseImages, parseLine, parsePlan, parseSearch, parseVideos, planPrompt, typedPlan } from "./protocol.ts";
 import type { Context, Found, Message, Model, Option, Plan, Search, Source, Step } from "./protocol.ts";
 
 const OLLAMA = "http://localhost:11434/api";
@@ -104,10 +104,11 @@ export class Session {
     if (this.run !== run) return;
     if (tool !== "none") {
       run.status = `Searching the web for ${tool === "web" ? "" : `${tool} of `}“${query}”`;
+      const searcher = searcherFor(model);
       const { sources: found, summary } = await this.step(
         run,
-        tool === "web" ? ["Searching the web", "Searched the web", "claude_web_search"] : [`Searching for ${tool}`, `Searched for ${tool}`, `bing_${tool}`],
-        tool === "web" ? searchWeb(run, query) : searchBing(tool, query),
+        tool === "web" ? ["Searching the web", "Searched the web", `${searcher.provider}_web_search`] : [`Searching for ${tool}`, `Searched for ${tool}`, `bing_${tool}`],
+        tool === "web" ? searchWeb(run, searcher, query) : searchBing(tool, query),
         ({ sources }) => ({ detail: `“${query}” · ${sources.length} results`, sites: sources.map(({ url }) => ({ url, status: "Found" })) }),
       );
       if (this.run !== run) return;
@@ -247,11 +248,17 @@ async function plan(run: Run, model: Model, messages: Message[]): Promise<Plan> 
   return parsePlan(reply);
 }
 
-// Claude does the searching whichever model is answering, and only sees the query
-async function searchWeb(run: Run, query: string): Promise<Found> {
+// Local models can't search, so GPT does it for them
+const searcherFor = (model: Model): Model =>
+  plannerFor(model.provider === "ollama" ? (models.find(({ provider }) => provider === "gpt") ?? { provider: "gpt", name: "" }) : model);
+
+// The searcher only sees the query
+async function searchWeb(run: Run, { provider, name }: Model, query: string): Promise<Found> {
+  if (!name) throw new Error("Searching the web with a local model needs Codex. Install it and run “codex login”, then ask again.");
+  const claude = provider === "claude";
   let found: Found | null = null;
-  await listen(run, "claude", startClaude("haiku", SEARCH, query, "WebSearch"), (line) => {
-    found ??= parseSearch(line);
+  await listen(run, provider, claude ? startClaude(name, SEARCH, query, "WebSearch") : startGpt(name, SEARCH, query, true), (line) => {
+    found ??= (claude ? parseSearch : parseGptSearch)(line);
     if (found) run.cancel();
   }).catch((error) => {
     throw new Error(`The web search failed: ${errorText(error)}`);
@@ -298,11 +305,13 @@ async function run(program: string, args: string[], prompt: string): Promise<num
 const startClaude = (model: string, system: string, prompt: string, tools = "") =>
   run("claude", ["-p", "--model", model, "--effort", "low", "--tools", tools, "--allowedTools", tools, "--safe-mode", "--no-session-persistence", "--system-prompt", system, "--output-format", "stream-json", "--verbose", "--include-partial-messages"], prompt);
 
-// Codex is an agent: without its tool host it can't run commands or read files, whatever a page tells it
-const NO_TOOLS = ["code_mode_host", "shell_tool", "unified_exec", "view_image", "apps", "browser_use", "computer_use", "multi_agent", "plugins", "image_generation", "hooks"].flatMap((name) => ["--disable", name]);
+// Codex is an agent: without its tool host it can't run commands or read files, whatever a page tells it.
+// Web search needs the host, so a search run keeps it, with the other tools still off
+const NO_HOST = ["--disable", "code_mode_host"];
+const NO_TOOLS = ["shell_tool", "unified_exec", "view_image", "apps", "browser_use", "computer_use", "multi_agent", "plugins", "image_generation", "hooks"].flatMap((name) => ["--disable", name]);
 
-const startGpt = (model: string, system: string, prompt: string) =>
-  run("codex", ["exec", "--json", "--ephemeral", "--ignore-user-config", "--ignore-rules", "--skip-git-repo-check", "-C", "/var/empty", "-s", "read-only", "--web-search", "disabled", "--no-subagents", ...NO_TOOLS, "-c", `developer_instructions=${JSON.stringify(system)}`, "-m", model, "--effort", "low", "-"], prompt);
+const startGpt = (model: string, system: string, prompt: string, search = false) =>
+  run("codex", ["exec", "--json", "--ephemeral", "--ignore-user-config", "--ignore-rules", "--skip-git-repo-check", "-C", "/var/empty", "-s", "read-only", "--web-search", search ? "live" : "disabled", "--no-subagents", ...(search ? [] : NO_HOST), ...NO_TOOLS, "-c", `developer_instructions=${JSON.stringify(system)}`, "-m", model, "--effort", "low", "-"], prompt);
 
 async function startOllama(model: string, messages: { role: string; content: string }[], format?: object): Promise<number> {
   const { id, status, body } = await fetch(`${OLLAMA}/chat`, {

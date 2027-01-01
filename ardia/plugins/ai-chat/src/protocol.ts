@@ -122,6 +122,20 @@ const isLink = (address: unknown): address is string => typeof address === "stri
 const unique = (sources: Source[]): Source[] =>
   sources.filter(({ url, image }, index) => sources.findIndex((other) => (other.image ?? other.url) === (image ?? url)) === index);
 
+export function parseGptSearch(line: string): Found | null {
+  let event: any;
+  try {
+    event = JSON.parse(line);
+  } catch {
+    return null;
+  }
+  const { type, results } = event.item ?? {};
+  if (event.type !== "item.completed" || type !== "web_search" || !Array.isArray(results)) return null;
+  const found = results.filter(({ url }) => isLink(url));
+  const summary = found.map(({ title, url, snippet }) => `${title || url}: ${snippet ?? ""}`).join("\n");
+  return { sources: unique(found.map(({ title, url }) => ({ title: title || url, url }))), summary: summary.slice(0, 6000) };
+}
+
 // Bing keeps each result as JSON in an attribute
 function attributeJson(attribute: string): any {
   try {

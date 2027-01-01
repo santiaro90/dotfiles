@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Lines, claudePrompt, knownLinks, ollamaMessages, parseGptModels, parseImages, parseLine, parsePlan, parseSearch, parseVideos, planPrompt, typedPlan } from "../src/protocol.ts";
+import { Lines, claudePrompt, knownLinks, ollamaMessages, parseGptModels, parseGptSearch, parseImages, parseLine, parsePlan, parseSearch, parseVideos, planPrompt, typedPlan } from "../src/protocol.ts";
 import type { Message, Search } from "../src/protocol.ts";
 
 const page = { title: 'A "b"', url: "https://a.test", text: "body" };
@@ -70,6 +70,16 @@ test("links come from the search output, and only real ones are known", () => {
   assert.match(claudePrompt(messages.slice(0, 1)), /<results query="q">\n- \[A\]\(https:\/\/x\.test\/a\)\n\nSome facts\.\n<\/results>\n\(.*\)\n\nsee/);
   const pictures = claudePrompt([{ role: "user", text: "see", search: { ...found!, tool: "images", query: "q" } }]);
   assert.doesNotMatch(pictures, /x\.test|Some facts/);
+});
+
+test("GPT search results parse", () => {
+  const event = (type: string, results?: object[]) => JSON.stringify({ type, item: { type: "web_search", results } });
+  const a = { type: "text_result", title: "A", url: "https://x.test/a", snippet: "Some facts." };
+  assert.deepEqual(parseGptSearch(event("item.completed", [a, a, { ...a, url: "javascript:alert(1)" }])), {
+    sources: [{ title: "A", url: "https://x.test/a" }],
+    summary: "A: Some facts.\nA: Some facts.",
+  });
+  for (const line of ["not json", event("item.started"), event("item.completed")]) assert.equal(parseGptSearch(line), null);
 });
 
 test("image results come from Bing's page", () => {
